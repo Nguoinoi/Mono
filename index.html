@@ -6,13 +6,13 @@
     <title>MONO | Official Artist Showcase & Fanpage</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter & Playfair Display & Space Grotesk -->
+    <!-- Google Fonts: Inter, Playfair Display & Space Grotesk -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -30,7 +30,7 @@
                         velvet: '#18181B',
                     },
                     animation: {
-                        'spin-slow': 'spin 14s linear infinite',
+                        'spin-slow': 'spin 18s linear infinite',
                         'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
                         'float': 'float 6s ease-in-out infinite',
                     },
@@ -46,7 +46,7 @@
     </script>
 
     <style>
-        /* Tùy chỉnh thanh cuộn & hiệu ứng nghệ thuật */
+        /* Thanh cuộn nghệ thuật */
         ::-webkit-scrollbar {
             width: 8px;
         }
@@ -58,49 +58,21 @@
             border-radius: 9999px;
         }
 
+        /* Hiệu ứng kính mờ (glassmorphism) sang trọng */
         .glass-card {
-            background: rgba(24, 24, 27, 0.68);
+            background: rgba(24, 24, 27, 0.72);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.08);
         }
 
         .glass-card-gold {
-            background: linear-gradient(135deg, rgba(136, 19, 55, 0.28) 0%, rgba(24, 24, 27, 0.85) 100%);
+            background: linear-gradient(135deg, rgba(136, 19, 55, 0.30) 0%, rgba(24, 24, 27, 0.90) 100%);
             backdrop-filter: blur(18px);
-            border: 1px solid rgba(245, 158, 11, 0.28);
+            border: 1px solid rgba(245, 158, 11, 0.32);
         }
 
-        /* Hiệu ứng sóng nhạc (Audio Equalizer Bars) */
-        .eq-bar {
-            width: 3px;
-            border-radius: 9999px;
-            background: linear-gradient(to top, #E11D48, #F59E0B);
-            transition: height 0.2s ease;
-        }
-
-        .playing .eq-bar:nth-child(1) { animation: eq 0.6s ease-in-out infinite alternate; }
-        .playing .eq-bar:nth-child(2) { animation: eq 0.4s ease-in-out infinite alternate 0.1s; }
-        .playing .eq-bar:nth-child(3) { animation: eq 0.7s ease-in-out infinite alternate 0.2s; }
-        .playing .eq-bar:nth-child(4) { animation: eq 0.5s ease-in-out infinite alternate 0.15s; }
-        .playing .eq-bar:nth-child(5) { animation: eq 0.65s ease-in-out infinite alternate 0.05s; }
-
-        @keyframes eq {
-            0% { height: 5px; }
-            100% { height: 22px; }
-        }
-
-        /* Đĩa than Vinyl */
-        .vinyl-disc {
-            background: radial-gradient(circle at center, #18181b 0%, #18181b 24%, #d97706 25%, #9f1239 27%, #09090b 28%, #1f1f23 45%, #09090b 46%, #1f1f23 65%, #09090b 66%, #18181b 100%);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(225, 29, 72, 0.22);
-        }
-
-        .vinyl-paused {
-            animation-play-state: paused !important;
-        }
-
-        /* Họa tiết trống đồng / hoa văn Việt đương đại mờ */
+        /* Họa tiết chấm di sản */
         .heritage-pattern {
             background-image: radial-gradient(rgba(245, 158, 11, 0.11) 1px, transparent 1px);
             background-size: 28px 28px;
@@ -115,13 +87,15 @@
 </head>
 <body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-rose-600 selection:text-white overflow-x-hidden">
 
-    <!-- Thanh tiến trình đọc trang -->
+    <!-- Thanh tiến trình cuộn trang -->
     <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-gradient-to-r from-rose-600 via-amber-500 to-orange-500 z-50 transition-all duration-150" style="width: 0%;"></div>
 
-    <!-- Input file ẩn để người dùng tải ảnh MONO từ thiết bị -->
+    <!-- Input file ẩn để tải ảnh MONO từ thiết bị -->
     <input type="file" id="mono-file-input" accept="image/*" class="hidden">
 
-    <!-- Thanh điều hướng (Navbar) -->
+    <!-- ===================================================================== -->
+    <!-- THANH ĐIỀU HƯỚNG (NAVBAR)                                             -->
+    <!-- ===================================================================== -->
     <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 py-4">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <nav class="glass-card rounded-2xl px-5 sm:px-6 py-3 flex items-center justify-between shadow-2xl">
@@ -132,60 +106,64 @@
                     </div>
                     <div class="flex flex-col">
                         <span class="font-display font-bold text-2xl tracking-[0.2em] text-white leading-none">MONO</span>
-                        <span class="text-[10px] uppercase tracking-[0.25em] text-amber-400/90 mt-1">Official Site</span>
+                        <span class="text-[10px] uppercase tracking-[0.25em] text-amber-400/90 mt-1">Official Showcase</span>
                     </div>
                 </a>
 
-                <!-- Menu Desktop đầy đủ các mục -->
+                <!-- Menu điều hướng đầy đủ -->
                 <div class="hidden lg:flex items-center gap-7 text-xs font-semibold uppercase tracking-wider text-zinc-300">
                     <a href="#hero" class="text-amber-400 hover:text-amber-300 transition-colors">Trang chủ</a>
                     <a href="#biography" class="hover:text-amber-400 transition-colors">Tiểu sử</a>
-                    <a href="#discography" class="hover:text-amber-400 transition-colors">Âm nhạc</a>
+                    <a href="#discography" class="hover:text-amber-400 transition-colors">Discography</a>
                     <a href="#mv-showcase" class="hover:text-amber-400 transition-colors">MV / Video</a>
                     <a href="#schedule" class="hover:text-amber-400 transition-colors">Lịch diễn</a>
                     <a href="#fanzone" class="hover:text-amber-400 transition-colors">Fanclub</a>
                 </div>
 
-                <!-- Icon Streaming + Ngôn ngữ + Nút Kết nối Fanclub -->
+                <!-- Liên kết mở thẳng Spotify / YouTube & nút Fanclub -->
                 <div class="flex items-center gap-3">
                     <div class="hidden sm:flex items-center gap-2.5 text-zinc-400 mr-1">
-                        <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" aria-label="Spotify" class="hover:text-emerald-400 transition-colors"><i class="fa-brands fa-spotify"></i></a>
-                        <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="hover:text-rose-500 transition-colors"><i class="fa-brands fa-youtube"></i></a>
-                        <a href="https://music.apple.com" target="_blank" rel="noopener noreferrer" aria-label="Apple Music" class="hover:text-amber-400 transition-colors"><i class="fa-solid fa-music"></i></a>
+                        <a href="https://open.spotify.com/track/5hkAuvgkOrd4KpDOlCNsvW?si=l36PNmVnQfqbq1KhS1rdBw&utm_source=copy-link&sci=spotify%3Acard-config%3A614RkICRyE0nm4FKb1YlsG" target="_blank" rel="noopener noreferrer" aria-label="Mở Spotify MONO" title="Mở Spotify MONO" class="hover:text-emerald-400 transition-colors">
+                            <i class="fa-brands fa-spotify"></i>
+                        </a>
+                        <a href="https://youtu.be/okz5RIZRT0U?si=3c4KmXhfm07tLZjB" target="_blank" rel="noopener noreferrer" aria-label="Mở YouTube MONO" title="Mở YouTube MONO" class="hover:text-rose-500 transition-colors">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
                     </div>
                     <span class="hidden md:inline-block text-[11px] font-mono text-zinc-400 border-l border-white/15 pl-3">
                         <strong class="text-amber-400">VN</strong> | EN
                     </span>
                     <a href="#fanzone" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-amber-400/50 bg-amber-500/10 hover:bg-amber-500 hover:text-obsidian text-amber-300 text-xs font-bold uppercase tracking-wider transition-all active:scale-95">
-                        <span>Kết nối Fanclub</span>
+                        <span>Fanclub</span>
                     </a>
-                    <button id="mobile-menu-btn" aria-label="Mở menu" class="lg:hidden p-2.5 rounded-xl bg-zinc-800/80 text-zinc-200 hover:text-amber-400 transition-colors">
+                    <button id="mobile-menu-btn" aria-label="Mở menu" class="lg:hidden p-2.5 rounded-xl bg-zinc-800/80 text-zinc-200 hover:text-amber-400 transition-colors cursor-pointer">
                         <i class="fa-solid fa-bars text-lg"></i>
                     </button>
                 </div>
             </nav>
 
-            <!-- Mobile Menu Dropdown -->
+            <!-- Menu Mobile -->
             <div id="mobile-menu" class="hidden lg:hidden mt-2 glass-card rounded-2xl p-4 flex flex-col gap-2 text-sm font-medium">
                 <a href="#hero" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 text-amber-400">Trang chủ</a>
-                <a href="#biography" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 text-zinc-200">Tiểu sử / Bio</a>
-                <a href="#discography" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 text-zinc-200">Âm nhạc & Album</a>
-                <a href="#mv-showcase" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 text-zinc-200">MV / Video & Phong cách</a>
-                <a href="#schedule" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 text-zinc-200">Lịch diễn / Upcoming Shows</a>
-                <a href="#fanzone" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 text-zinc-200">Kết nối Fanclub</a>
+                <a href="#biography" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 text-zinc-200">Tiểu sử</a>
+                <a href="#discography" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 text-zinc-200">Discography</a>
+                <a href="#mv-showcase" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 text-zinc-200">MV / Video</a>
+                <a href="#schedule" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 text-zinc-200">Lịch diễn</a>
+                <a href="#fanzone" class="mobile-link px-4 py-2.5 rounded-xl hover:bg-white/5 text-zinc-200">Fanclub</a>
             </div>
         </div>
     </header>
 
-    <!-- HERO SECTION -->
+    <!-- ===================================================================== -->
+    <!-- KHUNG HERO NGHỆ THUẬT                                                 -->
+    <!-- ===================================================================== -->
     <section id="hero" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden heritage-pattern">
-        <!-- Hiệu ứng ánh sáng sân khấu nền -->
         <div class="absolute top-1/4 -left-32 w-96 h-96 bg-rose-700/35 rounded-full blur-[130px] pointer-events-none"></div>
         <div class="absolute bottom-10 -right-24 w-[30rem] h-[30rem] bg-amber-600/20 rounded-full blur-[140px] pointer-events-none"></div>
 
-        <!-- Vòng tròn họa tiết trống đồng nghệ thuật SVG -->
-        <svg class="absolute right-[-10%] top-1/2 -translate-y-1/2 w-[650px] h-[650px] opacity-[0.07] animate-spin-slow pointer-events-none" viewBox="0 0 200 200" fill="none">
-            <circle cx="100" cy="100" r="95" stroke="#F59E0B" stroke-width="0.8" stroke-dasharray="4 4"/>
+        <!-- Họa tiết trống đồng xoay tròn tinh tế -->
+        <svg class="absolute right-[-10%] top-1/2 -translate-y-1/2 w-[650px] h-[650px] opacity-[0.08] animate-spin-slow pointer-events-none" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="95" stroke="#F59E0B" stroke-width="0.9" stroke-dasharray="4 4"/>
             <circle cx="100" cy="100" r="78" stroke="#FB7185" stroke-width="1"/>
             <circle cx="100" cy="100" r="60" stroke="#F59E0B" stroke-width="0.6" stroke-dasharray="2 3"/>
             <polygon points="100,15 112,85 185,100 112,115 100,185 88,115 15,100 88,85" stroke="#F59E0B" stroke-width="0.7" fill="none"/>
@@ -193,35 +171,30 @@
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-                <!-- Cột Visual Nghệ Thuật & Mini Player (Bên trái giống layout chuẩn) -->
+                <!-- Cột khung hình MONO (hỗ trợ tải ảnh từ máy hoặc dán URL) -->
                 <div class="lg:col-span-5 order-2 lg:order-1 flex flex-col items-center">
                     <div class="relative w-full max-w-md animate-float">
                         <div class="absolute -inset-1.5 rounded-3xl bg-gradient-to-tr from-rose-600 via-amber-500 to-purple-600 opacity-55 blur-md"></div>
-                        
+
                         <div class="relative rounded-3xl overflow-hidden glass-card p-3 border border-white/15">
-                            <!-- Khung hình nghệ thuật MONO (Mặc định hiển thị đồ họa Vector MONO Art, có thể thay ảnh thật bất cứ lúc nào) -->
-                            <div id="hero-visual-wrapper" class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-gradient-to-b from-zinc-900 via-rose-950/60 to-obsidian flex items-center justify-center">
-                                
-                                <!-- Ảnh người dùng tải lên (ẩn mặc định cho đến khi người dùng chọn ảnh MONO) -->
+                            <div class="relative rounded-2xl overflow-hidden aspect-[4/5] bg-gradient-to-b from-zinc-900 via-rose-950/60 to-obsidian flex items-center justify-center">
+                                <!-- Ảnh MONO người dùng tải lên -->
                                 <img id="hero-custom-img" src="" alt="MONO Nguyễn Việt Hoàng" class="hidden w-full h-full object-cover object-center">
 
-                                <!-- Đồ họa Vector Nghệ thuật MONO (Thay thế hoàn toàn ảnh người lạ) -->
+                                <!-- Đồ họa Vector nghệ thuật MONO mặc định -->
                                 <div id="hero-vector-art" class="w-full h-full flex flex-col items-center justify-between p-6 relative select-none">
-                                    <!-- Ánh đèn sân khấu -->
                                     <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(245,158,11,0.22),transparent_65%)]"></div>
-                                    
-                                    <!-- Badge trên cùng -->
+
                                     <div class="w-full flex items-center justify-between relative z-10">
                                         <span class="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[11px] font-semibold text-amber-300 border border-amber-500/30">
-                                            <i class="fa-solid fa-crown text-amber-400 mr-1"></i> V-POP ICON
+                                            <i class="fa-solid fa-crown text-amber-400 mr-1"></i> V-POP ARTIST
                                         </span>
                                         <button onclick="openPhotoUploader('hero')" class="px-3 py-1.5 rounded-full bg-rose-600/90 hover:bg-rose-500 text-white text-[11px] font-semibold shadow-lg flex items-center gap-1.5 transition-all cursor-pointer">
                                             <i class="fa-solid fa-camera"></i>
-                                            <span>Đổi ảnh MONO</span>
+                                            <span>Tải ảnh MONO</span>
                                         </button>
                                     </div>
 
-                                    <!-- Minh họa Vector Sân Khấu, Micro & Chữ MONO Nghệ Thuật -->
                                     <div class="relative z-10 flex flex-col items-center text-center my-auto">
                                         <svg class="w-48 h-48 sm:w-56 sm:h-56 drop-shadow-[0_12px_30px_rgba(245,158,11,0.3)]" viewBox="0 0 240 240" fill="none">
                                             <defs>
@@ -235,13 +208,10 @@
                                                     <stop offset="100%" stop-color="#09090B"/>
                                                 </linearGradient>
                                             </defs>
-                                            <!-- Vòng hào quang vàng kim -->
                                             <circle cx="120" cy="120" r="106" stroke="url(#monoGold)" stroke-width="1.5" stroke-dasharray="6 4"/>
                                             <circle cx="120" cy="120" r="92" fill="url(#discGrad)" stroke="#F59E0B" stroke-width="0.8" stroke-opacity="0.4"/>
-                                            <!-- Rãnh đĩa than -->
                                             <circle cx="120" cy="120" r="76" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
                                             <circle cx="120" cy="120" r="62" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="1"/>
-                                            <!-- Biểu tượng Micro Sân Khấu & Sóng Âm -->
                                             <rect x="106" y="54" width="28" height="46" rx="14" stroke="url(#monoGold)" stroke-width="3" fill="#18181B"/>
                                             <line x1="112" y1="68" x2="128" y2="68" stroke="#F59E0B" stroke-width="2"/>
                                             <line x1="112" y1="77" x2="128" y2="77" stroke="#F59E0B" stroke-width="2"/>
@@ -249,52 +219,32 @@
                                             <path d="M96 86C96 99.2548 106.745 110 120 110C133.255 110 144 99.2548 144 86" stroke="url(#monoGold)" stroke-width="3" stroke-linecap="round"/>
                                             <line x1="120" y1="110" x2="120" y2="132" stroke="url(#monoGold)" stroke-width="3"/>
                                             <line x1="104" y1="132" x2="136" y2="132" stroke="url(#monoGold)" stroke-width="3" stroke-linecap="round"/>
-                                            <!-- Chữ MONO nghệ thuật ở tâm -->
                                             <text x="120" y="168" text-anchor="middle" fill="url(#monoGold)" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="30" letter-spacing="6">MONO</text>
                                             <text x="120" y="185" text-anchor="middle" fill="#D4D4D8" font-family="Inter, sans-serif" font-size="8" letter-spacing="3">EST. 2022 • VIỆT NAM</text>
                                         </svg>
                                     </div>
 
-                                    <!-- Nút đổi ảnh nổi bật khi đang dùng ảnh tùy chỉnh -->
-                                    <div class="w-full h-24"></div>
-                                </div>
-
-                                <!-- Nút Đổi ảnh MONO luôn hiển thị ở góc trên phải ngay cả khi đã tải ảnh -->
-                                <button id="hero-floating-upload-btn" onclick="openPhotoUploader('hero')" class="hidden absolute top-4 right-4 z-20 px-3 py-1.5 rounded-full bg-black/75 hover:bg-rose-600 text-amber-300 hover:text-white border border-amber-400/40 text-[11px] font-semibold backdrop-blur-md flex items-center gap-1.5 transition-all cursor-pointer">
-                                    <i class="fa-solid fa-camera"></i>
-                                    <span>Đổi ảnh MONO</span>
-                                </button>
-
-                                <!-- Thanh Mini Player tích hợp ngay trên thẻ Hero giống mẫu -->
-                                <div class="absolute bottom-4 left-4 right-4 z-20 glass-card-gold rounded-2xl p-3.5 shadow-2xl">
-                                    <div class="flex items-center gap-3">
-                                        <!-- Bìa album thu nhỏ -->
-                                        <div id="hero-mini-cover" class="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-700 to-amber-600 flex items-center justify-center shrink-0 border border-amber-300/40 font-display font-bold text-white text-sm">
-                                            22
-                                        </div>
-                                        <div class="min-w-0 flex-1">
-                                            <p class="text-[10px] uppercase tracking-widest text-amber-400 font-semibold">Đang phát:</p>
-                                            <h4 id="hero-mini-title" class="font-display font-bold text-sm text-white truncate">Waiting For You - MONO</h4>
-                                            <!-- Thanh tiến trình mini -->
-                                            <div class="w-full h-1.5 bg-zinc-800 rounded-full overflow-hidden mt-1.5">
-                                                <div id="hero-mini-progress" class="h-full bg-gradient-to-r from-amber-400 to-rose-500 rounded-full" style="width: 32%;"></div>
-                                            </div>
-                                        </div>
-                                        <button onclick="togglePlayPause()" aria-label="Phát hoặc Tạm dừng" class="w-10 h-10 rounded-full bg-amber-400 hover:bg-amber-300 text-obsidian flex items-center justify-center shadow-lg shrink-0 transition-transform active:scale-95">
-                                            <i id="hero-mini-icon" class="fa-solid fa-play text-xs ml-0.5"></i>
-                                        </button>
+                                    <div class="w-full glass-card-gold rounded-2xl p-3.5 text-left relative z-10">
+                                        <p class="text-[10px] uppercase tracking-widest text-amber-400 font-semibold">Ảnh nghệ sĩ MONO</p>
+                                        <p class="text-xs text-zinc-200 mt-0.5">Bấm "Tải ảnh MONO" để chọn ảnh từ máy hoặc dán URL ảnh của bạn.</p>
                                     </div>
                                 </div>
+
+                                <!-- Nút đổi ảnh khi đang hiển thị ảnh tùy chỉnh -->
+                                <button id="hero-floating-upload-btn" onclick="openPhotoUploader('hero')" class="hidden absolute top-4 right-4 z-20 px-3 py-1.5 rounded-full bg-black/75 hover:bg-rose-600 text-amber-300 hover:text-white border border-amber-400/40 text-[11px] font-semibold backdrop-blur-md flex items-center gap-1.5 transition-all cursor-pointer">
+                                    <i class="fa-solid fa-camera"></i>
+                                    <span>Tải ảnh MONO</span>
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Cột nội dung giới thiệu chính (Bên phải giống layout chuẩn) -->
+                <!-- Cột giới thiệu chính -->
                 <div class="lg:col-span-7 order-1 lg:order-2 space-y-6 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-card border border-amber-500/30 text-amber-300 text-xs font-medium tracking-widest uppercase">
-                        <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
-                        <span>Artist & Songwriter • The New Gen Of V-Pop</span>
+                        <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                        <span>Artist & Songwriter • V-Pop Contemporary</span>
                     </div>
 
                     <h1 class="font-display font-bold text-6xl sm:text-7xl lg:text-8xl tracking-tight leading-none">
@@ -309,158 +259,51 @@
                             ALBUM DEBUT '22' & EP 'ĐẸP'
                         </p>
                         <p class="text-zinc-300 text-sm sm:text-base leading-relaxed">
-                            • Chủ nhân bản hit quốc dân <strong class="text-white">"Waiting For You"</strong>, <strong class="text-white">"Em Là"</strong>, <strong class="text-white">"Chăm Hoa"</strong>, <strong class="text-white">"Quên Anh Đi"</strong>.
+                            • Chủ nhân các ca khúc nổi bật: <strong class="text-white">"Waiting For You"</strong>, <strong class="text-white">"Em Là"</strong>, <strong class="text-white">"Chăm Hoa"</strong>, <strong class="text-white">"Đi Tìm Tình Yêu"</strong>, <strong class="text-white">"Quên Anh Đi"</strong> & <strong class="text-white">"Cười Lên"</strong>.
                         </p>
                     </div>
 
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#discography" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-obsidian font-display font-bold text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-amber-900/30 flex items-center justify-center gap-2.5 transition-all hover:-translate-y-0.5">
-                            <i class="fa-solid fa-compact-disc"></i>
-                            <span>Nghe Album Ngay</span>
+                        <a href="https://open.spotify.com/track/5hkAuvgkOrd4KpDOlCNsvW?si=l36PNmVnQfqbq1KhS1rdBw&utm_source=copy-link&sci=spotify%3Acard-config%3A614RkICRyE0nm4FKb1YlsG" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-obsidian font-display font-bold text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-emerald-950/40 flex items-center justify-center gap-2.5 transition-all hover:-translate-y-0.5">
+                            <i class="fa-brands fa-spotify text-base"></i>
+                            <span>Nghe trên Spotify</span>
                         </a>
-                        <a href="#mv-showcase" class="w-full sm:w-auto px-7 py-3.5 rounded-xl glass-card hover:bg-white/10 text-white border border-white/20 font-display font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all hover:-translate-y-0.5">
-                            <i class="fa-brands fa-youtube text-rose-500"></i>
-                            <span>Xem MV "Waiting For You"</span>
+                        <a href="https://youtu.be/okz5RIZRT0U?si=3c4KmXhfm07tLZjB" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-7 py-3.5 rounded-xl glass-card hover:bg-white/10 text-white border border-white/20 font-display font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2.5 transition-all hover:-translate-y-0.5">
+                            <i class="fa-brands fa-youtube text-rose-500 text-base"></i>
+                            <span>Xem trên YouTube</span>
                         </a>
                     </div>
 
                     <!-- Chỉ số nổi bật -->
                     <div class="pt-4 border-t border-white/10 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm text-zinc-300">
-                        <span><strong class="text-amber-400 font-display text-base">120M+</strong> Lượt xem trên YouTube</span>
+                        <span><strong class="text-amber-400 font-display text-base">120M+</strong> Lượt xem YouTube</span>
                         <span class="text-zinc-600">•</span>
                         <span><strong class="text-rose-400 font-display text-base">Top 1</strong> Spotify Vietnam</span>
                         <span class="text-zinc-600">•</span>
-                        <span><strong class="text-white font-display text-base">10+</strong> Giải thưởng Làn Sóng Xanh & Mai Vàng</span>
+                        <span><strong class="text-white font-display text-base">10+</strong> Giải thưởng âm nhạc</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- TỔNG QUAN NHANH: DISCOGRAPHY / TIỂU SỬ / LỊCH DIỄN (3 Cột dưới Hero như mẫu thiết kế) -->
-    <section class="py-12 relative z-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                
-                <!-- Cột 1: DISCOGRAPHY / SẢN PHẨM (Album 22 & EP ĐẸP Vector Cover) -->
-                <div class="glass-card rounded-3xl p-6 border border-white/10 flex flex-col justify-between">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="font-display font-bold text-base uppercase tracking-wider text-amber-400">Discography / Sản phẩm</h2>
-                        <a href="#discography" class="text-xs text-zinc-400 hover:text-white">Tất cả <i class="fa-solid fa-arrow-right ml-1"></i></a>
-                    </div>
-
-                    <div class="grid grid-cols-12 gap-3 items-center">
-                        <!-- Bìa Album 22 (Vector Art) -->
-                        <div onclick="playSongByIndex(0)" class="col-span-4 cursor-pointer group">
-                            <div class="aspect-square rounded-2xl bg-gradient-to-br from-rose-900 via-red-950 to-black border border-rose-500/40 p-3 flex flex-col justify-between relative overflow-hidden group-hover:scale-105 transition-transform">
-                                <span class="text-[9px] uppercase tracking-widest text-rose-300">Album</span>
-                                <span class="font-display font-bold text-4xl text-rose-500 leading-none tracking-tighter">22</span>
-                                <span class="text-[9px] font-bold tracking-widest text-white/80">MONO</span>
-                            </div>
-                            <p class="text-xs font-bold text-white mt-1.5 text-center">Album 22</p>
-                        </div>
-
-                        <!-- Bìa EP ĐẸP (Vector Art) -->
-                        <div onclick="playSongByIndex(1)" class="col-span-4 cursor-pointer group">
-                            <div class="aspect-square rounded-2xl bg-gradient-to-br from-amber-700 via-rose-900 to-zinc-950 border border-amber-400/40 p-3 flex flex-col justify-between relative overflow-hidden group-hover:scale-105 transition-transform">
-                                <span class="text-[9px] uppercase tracking-widest text-amber-200">EP</span>
-                                <span class="font-serif italic font-bold text-2xl text-amber-300 leading-none">ĐẸP</span>
-                                <span class="text-[9px] font-bold tracking-widest text-white/80">MONO</span>
-                            </div>
-                            <p class="text-xs font-bold text-white mt-1.5 text-center">EP ĐẸP</p>
-                        </div>
-
-                        <!-- Danh sách Singles -->
-                        <div class="col-span-4 space-y-1.5 pl-1">
-                            <p class="text-[10px] uppercase tracking-widest text-zinc-400 font-semibold">Singles</p>
-                            <button onclick="playSongByIndex(1)" class="block text-left text-xs text-zinc-200 hover:text-amber-400 truncate w-full">Em Là</button>
-                            <button onclick="playSongByIndex(2)" class="block text-left text-xs text-zinc-200 hover:text-amber-400 truncate w-full">Chăm Hoa</button>
-                            <button onclick="playSongByIndex(3)" class="block text-left text-xs text-zinc-200 hover:text-amber-400 truncate w-full">Đi Tìm Tình Yêu</button>
-                            <button onclick="playSongByIndex(4)" class="block text-left text-xs text-zinc-200 hover:text-amber-400 truncate w-full">Quên Anh Đi</button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cột 2: TIỂU SỬ / BIO -->
-                <div class="glass-card rounded-3xl p-6 border border-white/10 flex flex-col justify-between">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="font-display font-bold text-base uppercase tracking-wider text-amber-400">Tiểu sử / Bio</h2>
-                        <a href="#biography" class="text-xs text-zinc-400 hover:text-white">Chi tiết <i class="fa-solid fa-arrow-right ml-1"></i></a>
-                    </div>
-
-                    <div class="flex gap-4 items-center">
-                        <!-- Minh họa Sân khấu MONO -->
-                        <div class="w-24 h-24 rounded-2xl bg-gradient-to-tr from-rose-800 to-amber-600 p-0.5 shrink-0">
-                            <div class="w-full h-full rounded-[14px] bg-zinc-950 flex flex-col items-center justify-center text-center p-2">
-                                <i class="fa-solid fa-microphone-lines text-amber-400 text-2xl mb-1"></i>
-                                <span class="font-display font-bold text-[10px] tracking-widest text-white">21.01.2000</span>
-                            </div>
-                        </div>
-                        <p class="text-xs text-zinc-300 leading-relaxed">
-                            <strong class="text-white">MONO</strong> (Nguyễn Việt Hoàng, sinh năm 2000 tại Thái Bình) là ca sĩ, nhạc sĩ trẻ tài năng của âm nhạc đương đại Việt Nam. Ra mắt ấn tượng với Album <em class="text-amber-300">"22"</em>, nhanh chóng chinh phục hàng triệu khán giả.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Cột 3: LỊCH DIỄN / UPCOMING SHOWS -->
-                <div id="schedule" class="glass-card rounded-3xl p-6 border border-white/10 flex flex-col justify-between">
-                    <div class="flex items-center justify-between mb-4">
-                        <h2 class="font-display font-bold text-base uppercase tracking-wider text-amber-400">Lịch diễn / Upcoming Shows</h2>
-                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                    </div>
-
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
-                            <div class="text-xs">
-                                <p class="font-bold text-white">25/12 • TP. HỒ CHÍ MINH</p>
-                                <p class="text-zinc-400 text-[11px]">Live Concert Đêm Giáng Sinh</p>
-                            </div>
-                            <button onclick="bookTicket('Live Concert TP.HCM (25/12)')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-obsidian border border-amber-500/40 text-[11px] font-bold uppercase transition-colors shrink-0">
-                                Mua vé
-                            </button>
-                        </div>
-
-                        <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-white/10">
-                            <div class="text-xs">
-                                <p class="font-bold text-white">31/12 • HÀ NỘI</p>
-                                <p class="text-zinc-400 text-[11px]">Countdown Đại Nhạc Hội Chào Năm Mới</p>
-                            </div>
-                            <button onclick="bookTicket('Countdown Hà Nội (31/12)')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-obsidian border border-amber-500/40 text-[11px] font-bold uppercase transition-colors shrink-0">
-                                Mua vé
-                            </button>
-                        </div>
-
-                        <div class="flex items-center justify-between gap-2">
-                            <div class="text-xs">
-                                <p class="font-bold text-white">08/01 • ĐÀ NẴNG</p>
-                                <p class="text-zinc-400 text-[11px]">Beach Music Festival</p>
-                            </div>
-                            <button onclick="bookTicket('Music Festival Đà Nẵng (08/01)')" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-obsidian border border-amber-500/40 text-[11px] font-bold uppercase transition-colors shrink-0">
-                                Mua vé
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- TIỂU SỬ CHI TIẾT (BIOGRAPHY) -->
-    <section id="biography" class="py-20 relative">
+    <!-- ===================================================================== -->
+    <!-- TIỂU SỬ & HÀNH TRÌNH ÂM NHẠC                                         -->
+    <!-- ===================================================================== -->
+    <section id="biography" class="py-24 relative bg-zinc-950/70 border-t border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
                 <div>
-                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-amber-400">Hành Trình Nghệ Thuật</span>
+                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-amber-400">Tiểu Sử & Hành Trình Âm Nhạc</span>
                     <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2">Câu Chuyện Về <span class="text-gradient-gold">MONO</span></h2>
                 </div>
                 <p class="text-zinc-400 text-sm max-w-md">
-                    Từ tân binh gây bão làng nhạc Việt đến biểu tượng nghệ sĩ Gen Z đầy bản lĩnh, sáng tạo và không ngừng làm mới bản thân.
+                    Hành trình nghệ thuật của Nguyễn Việt Hoàng (MONO) từ album đầu tay "22" đến các dự án mang đậm màu sắc đương đại và văn hóa Việt.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-                <!-- Hồ sơ cá nhân (Profile Card - Dùng Monogram M Vàng Kim chuẩn xác) -->
+                <!-- Hồ sơ nghệ sĩ -->
                 <div class="lg:col-span-5 glass-card-gold rounded-3xl p-8 flex flex-col justify-between">
                     <div>
                         <div class="flex items-center gap-4 mb-6">
@@ -475,73 +318,63 @@
 
                         <ul class="space-y-4 text-sm border-t border-white/10 pt-6">
                             <li class="flex justify-between items-center">
-                                <span class="text-zinc-400"><i class="fa-regular fa-calendar text-amber-400 w-5"></i> Ngày sinh</span>
-                                <span class="font-medium text-white">21 / 01 / 2000 (Bảo Bình)</span>
-                            </li>
-                            <li class="flex justify-between items-center">
-                                <span class="text-zinc-400"><i class="fa-solid fa-location-dot text-rose-400 w-5"></i> Quê quán</span>
-                                <span class="font-medium text-white">Thái Bình, Việt Nam</span>
+                                <span class="text-zinc-400"><i class="fa-regular fa-calendar text-amber-400 w-5"></i> Năm sinh</span>
+                                <span class="font-medium text-white">2000 (Thái Bình)</span>
                             </li>
                             <li class="flex justify-between items-center">
                                 <span class="text-zinc-400"><i class="fa-solid fa-record-vinyl text-amber-400 w-5"></i> Ra mắt chính thức</span>
                                 <span class="font-medium text-white">Tháng 08 / 2022 (Album "22")</span>
                             </li>
                             <li class="flex justify-between items-center">
-                                <span class="text-zinc-400"><i class="fa-solid fa-guitar text-rose-400 w-5"></i> Thể loại theo đuổi</span>
-                                <span class="font-medium text-white">Pop, R&B, Dance, Folk-Pop</span>
+                                <span class="text-zinc-400"><i class="fa-solid fa-compact-disc text-rose-400 w-5"></i> Dự án tiêu biểu</span>
+                                <span class="font-medium text-white">Album "22" & EP "ĐẸP"</span>
+                            </li>
+                            <li class="flex justify-between items-center">
+                                <span class="text-zinc-400"><i class="fa-solid fa-guitar text-amber-400 w-5"></i> Màu sắc âm nhạc</span>
+                                <span class="font-medium text-white">Pop, R&B, Folk-Pop đương đại</span>
                             </li>
                         </ul>
                     </div>
 
                     <div class="mt-8 pt-6 border-t border-white/10">
                         <blockquote class="font-serif italic text-zinc-200 text-base leading-relaxed">
-                            “Âm nhạc với MONO là sự tự do của cảm xúc — nơi những rung động chân thật nhất được cất lên bằng giai điệu và năng lượng cháy hết mình trên sân khấu.”
+                            “Âm nhạc với MONO là nơi cảm xúc tự nhiên nhất được cất lên, kết nối khán giả qua giai điệu và tinh thần trình diễn chân thành.”
                         </blockquote>
                     </div>
                 </div>
 
-                <!-- Câu chuyện & Các thẻ thông số nổi bật -->
+                <!-- Hành trình âm nhạc & các cột mốc -->
                 <div class="lg:col-span-7 flex flex-col justify-between gap-6">
                     <div class="glass-card rounded-3xl p-8 space-y-4 text-zinc-300 leading-relaxed">
                         <h4 class="font-display font-bold text-xl text-white flex items-center gap-2">
                             <span class="w-2 h-6 rounded-full bg-rose-500"></span>
-                            Bản sắc âm nhạc & Phong cách trình diễn
+                            Hành trình âm nhạc & dấu ấn sáng tạo
                         </h4>
                         <p>
-                            Chính thức bước chân vào con đường ca hát chuyên nghiệp vào tháng 8/2022 với album đầu tay mang tên <strong class="text-amber-300">"22"</strong>, MONO nhanh chóng tạo nên cú nổ lớn với siêu hit <em class="text-white">"Waiting For You"</em>. Sở hữu chất giọng trầm ấm nhưng giàu nội lực, khả năng luyến láy R&B tinh tế cùng tư duy âm nhạc hiện đại, anh đã khẳng định dấu ấn riêng biệt trên bản đồ V-Pop.
+                            Ra mắt vào tháng 8/2022 với album đầu tay <strong class="text-amber-300">"22"</strong>, MONO nhanh chóng tạo dấu ấn mạnh mẽ với các ca khúc như <em class="text-white">"Waiting For You"</em> và <em class="text-white">"Quên Anh Đi"</em>. Chất giọng giàu cảm xúc, cách xử lý tiết tấu hiện đại cùng phong cách sân khấu năng động giúp anh trở thành một gương mặt nổi bật của thế hệ nghệ sĩ mới.
                         </p>
                         <p>
-                            Không dừng lại ở hình ảnh nam tính, phóng khoáng, MONO liên tục biến hóa qua EP <strong class="text-amber-300">"ĐẸP"</strong> (với <em>Em Là</em>, <em>Cười Lên</em>) và đặc biệt là <strong class="text-rose-400">"Chăm Hoa"</strong> — tác phẩm tôn vinh vẻ đẹp người phụ nữ Việt Nam bằng chất liệu âm nhạc tươi sáng, giàu tính văn hóa truyền thống pha lẫn hơi thở đương đại.
+                            Tiếp nối thành công đó, MONO mở rộng biên độ sáng tạo qua EP <strong class="text-amber-300">"ĐẸP"</strong> (với <em>Em Là</em>, <em>Cười Lên</em>) và các đĩa đơn giàu bản sắc như <strong class="text-rose-400">"Chăm Hoa"</strong>, <strong class="text-rose-400">"Đi Tìm Tình Yêu"</strong> — đưa chất liệu văn hóa gần gũi hòa quyện cùng âm thanh đương đại.
                         </p>
                     </div>
 
-                    <!-- 3 Thẻ thông số nổi bật -->
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <div class="glass-card rounded-2xl p-6 border-l-4 border-l-rose-500 hover:bg-white/5 transition-colors">
-                            <div class="w-10 h-10 rounded-xl bg-rose-500/15 text-rose-400 flex items-center justify-center mb-3">
-                                <i class="fa-solid fa-rocket text-lg"></i>
-                            </div>
-                            <p class="text-xs uppercase tracking-wider text-zinc-400">Năm ra mắt</p>
-                            <p class="font-display font-bold text-2xl text-white mt-1">08 / 2022</p>
-                            <p class="text-xs text-zinc-400 mt-1">Tân binh khủng long V-Pop</p>
+                        <div class="glass-card rounded-2xl p-6 border-l-4 border-l-rose-500">
+                            <p class="text-xs uppercase tracking-wider text-zinc-400">2022</p>
+                            <p class="font-display font-bold text-xl text-white mt-1">Album Debut "22"</p>
+                            <p class="text-xs text-zinc-400 mt-1">Khởi đầu bùng nổ với Waiting For You & Quên Anh Đi</p>
                         </div>
 
-                        <div class="glass-card rounded-2xl p-6 border-l-4 border-l-amber-500 hover:bg-white/5 transition-colors">
-                            <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3">
-                                <i class="fa-solid fa-compact-disc text-lg"></i>
-                            </div>
-                            <p class="text-xs uppercase tracking-wider text-zinc-400">Album đầu tay</p>
-                            <p class="font-display font-bold text-2xl text-white mt-1">Album "22"</p>
-                            <p class="text-xs text-zinc-400 mt-1">11 ca khúc tự sự tuổi trẻ</p>
+                        <div class="glass-card rounded-2xl p-6 border-l-4 border-l-amber-500">
+                            <p class="text-xs uppercase tracking-wider text-zinc-400">2023</p>
+                            <p class="font-display font-bold text-xl text-white mt-1">EP "ĐẸP"</p>
+                            <p class="text-xs text-zinc-400 mt-1">Lan tỏa năng lượng tươi mới qua Em Là & Cười Lên</p>
                         </div>
 
-                        <div class="glass-card rounded-2xl p-6 border-l-4 border-l-orange-500 hover:bg-white/5 transition-colors">
-                            <div class="w-10 h-10 rounded-xl bg-orange-500/15 text-orange-400 flex items-center justify-center mb-3">
-                                <i class="fa-solid fa-fire-flame-curved text-lg"></i>
-                            </div>
-                            <p class="text-xs uppercase tracking-wider text-zinc-400">Bản hit triệu view</p>
-                            <p class="font-display font-bold text-2xl text-white mt-1">120M+ Views</p>
-                            <p class="text-xs text-zinc-400 mt-1">Thống trị BXH âm nhạc số</p>
+                        <div class="glass-card rounded-2xl p-6 border-l-4 border-l-orange-500">
+                            <p class="text-xs uppercase tracking-wider text-zinc-400">2024 – Nay</p>
+                            <p class="font-display font-bold text-xl text-white mt-1">Chăm Hoa & Sân Khấu</p>
+                            <p class="text-xs text-zinc-400 mt-1">Dấu ấn Chăm Hoa, Đi Tìm Tình Yêu & các lễ hội lớn</p>
                         </div>
                     </div>
                 </div>
@@ -549,269 +382,185 @@
         </div>
     </section>
 
-    <!-- SẢN PHẨM ÂM NHẠC NỔI BẬT (DISCOGRAPHY & INTERACTIVE VINYL PLAYER) -->
-    <section id="discography" class="py-24 relative bg-zinc-950/60 border-y border-white/5">
+    <!-- ===================================================================== -->
+    <!-- DISCOGRAPHY: DANH SÁCH 6 BẢN HIT NỔI BẬT (CHỈ CÓ LINK MỞ NGOÀI)       -->
+    <!-- ===================================================================== -->
+    <section id="discography" class="py-24 relative heritage-pattern border-t border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-xs font-semibold uppercase tracking-[0.25em] text-rose-400">Kho Tàng Âm Nhạc</span>
-                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2">Giai Điệu Định Hình <span class="text-gradient-gold">MONO</span></h2>
-                <p class="text-zinc-400 text-sm mt-3">
-                    Chọn một ca khúc bên dưới để trải nghiệm trình phát đĩa than tương tác và khám phá thông điệp đằng sau mỗi giai điệu.
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <!-- Trình phát nhạc đĩa than mô phỏng (Interactive Vinyl Player) -->
-                <div class="lg:col-span-5">
-                    <div id="player-card" class="glass-card-gold rounded-3xl p-8 relative overflow-hidden shadow-2xl">
-                        <!-- Đĩa than xoay tròn -->
-                        <div class="relative w-56 h-56 sm:w-64 sm:h-64 mx-auto my-4 flex items-center justify-center">
-                            <div id="vinyl-record" class="w-full h-full rounded-full vinyl-disc animate-spin-slow vinyl-paused flex items-center justify-center relative">
-                                <!-- Nhãn đĩa trung tâm thiết kế nghệ thuật (không dùng ảnh người lạ) -->
-                                <div id="player-disc-label" class="w-24 h-24 rounded-full bg-gradient-to-br from-rose-700 via-amber-600 to-zinc-900 border-4 border-amber-300/80 relative z-10 shadow-inner flex flex-col items-center justify-center text-center">
-                                    <span id="player-disc-badge" class="font-display font-bold text-white text-sm tracking-widest">MONO</span>
-                                    <span id="player-disc-sub" class="text-[8px] uppercase tracking-widest text-amber-200 mt-0.5">2022</span>
-                                </div>
-                                <!-- Lỗ trục giữa -->
-                                <div class="w-4 h-4 rounded-full bg-obsidian border border-zinc-600 absolute z-20"></div>
-                            </div>
-                        </div>
-
-                        <!-- Sóng nhạc Equalizer -->
-                        <div id="audio-visualizer" class="flex items-end justify-center gap-1.5 h-7 my-3">
-                            <span class="eq-bar h-2"></span>
-                            <span class="eq-bar h-3"></span>
-                            <span class="eq-bar h-2"></span>
-                            <span class="eq-bar h-4"></span>
-                            <span class="eq-bar h-2"></span>
-                        </div>
-
-                        <!-- Thông tin bài hát đang chọn -->
-                        <div class="text-center space-y-1.5">
-                            <span id="player-album" class="text-[11px] uppercase tracking-[0.2em] text-amber-400 font-semibold">Album 22 • 2022</span>
-                            <h3 id="player-title" class="font-display font-bold text-2xl sm:text-3xl text-white">Waiting For You</h3>
-                            <p id="player-quote" class="font-serif italic text-xs sm:text-sm text-zinc-300 px-2 pt-1 min-h-[44px]">
-                                “Chiều hoàng hôn buông dần phai, anh vẫn đứng đây chờ em...”
-                            </p>
-                        </div>
-
-                        <!-- Thanh tiến trình bài hát -->
-                        <div class="mt-6 space-y-2">
-                            <div id="progress-container" class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden cursor-pointer relative group">
-                                <div id="song-progress-bar" class="h-full bg-gradient-to-r from-rose-500 to-amber-400 rounded-full transition-all duration-200" style="width: 32%;"></div>
-                            </div>
-                            <div class="flex justify-between text-xs text-zinc-400 font-mono">
-                                <span id="current-time">01:22</span>
-                                <span id="total-duration">04:25</span>
-                            </div>
-                        </div>
-
-                        <!-- Nút điều khiển phát nhạc -->
-                        <div class="flex items-center justify-center gap-6 mt-6">
-                            <button id="prev-btn" aria-label="Bài trước" class="w-11 h-11 rounded-full bg-white/5 hover:bg-white/15 text-zinc-200 flex items-center justify-center transition-colors">
-                                <i class="fa-solid fa-backward-step"></i>
-                            </button>
-                            <button id="play-pause-btn" aria-label="Phát hoặc Tạm dừng" class="w-16 h-16 rounded-full bg-gradient-to-r from-rose-600 to-amber-500 hover:from-rose-500 hover:to-amber-400 text-white text-xl flex items-center justify-center shadow-xl shadow-rose-600/40 transition-transform active:scale-95">
-                                <i id="play-pause-icon" class="fa-solid fa-play ml-1"></i>
-                            </button>
-                            <button id="next-btn" aria-label="Bài tiếp theo" class="w-11 h-11 rounded-full bg-white/5 hover:bg-white/15 text-zinc-200 flex items-center justify-center transition-colors">
-                                <i class="fa-solid fa-forward-step"></i>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Danh sách ca khúc nổi bật (Tracklist) -->
-                <div class="lg:col-span-7 space-y-3" id="playlist-container">
-                    <!-- Render qua JS -->
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- DẤU ẤN & GIẢI THƯỞNG -->
-    <section id="achievements" class="py-24 relative heritage-pattern">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
                 <div>
-                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-amber-400">Hào Quang & Ghi Nhận</span>
-                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2">Dấu Ấn & <span class="text-gradient-gold">Giải Thưởng</span></h2>
+                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-rose-400">Discography</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2">6 Bản Hit <span class="text-gradient-gold">Nổi Bật Của MONO</span></h2>
                 </div>
                 <p class="text-zinc-400 text-sm max-w-md">
-                    Những cột mốc vàng son khẳng định sức hút và đóng góp nổi bật của MONO cho nền âm nhạc Việt Nam đương đại.
+                    Chọn <strong class="text-emerald-400">Spotify</strong> hoặc <strong class="text-rose-400">YouTube</strong> trên từng ca khúc để mở nghe trực tiếp trên nền tảng chính thức.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="glass-card rounded-3xl p-7 relative group hover:-translate-y-1.5 transition-all duration-300 border-t-2 border-t-rose-500">
-                    <span class="inline-block px-3 py-1 rounded-lg bg-rose-500/20 text-rose-300 font-display font-bold text-sm mb-4">2022</span>
-                    <h3 class="font-display font-bold text-xl text-white mb-2">Cú Nổ Debut & Làn Sóng Xanh</h3>
-                    <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-                        Ra mắt Album <strong class="text-zinc-200">"22"</strong>. Đạt cú đúp giải thưởng <strong class="text-amber-300">Gương Mặt Mới Xuất Sắc</strong> & <strong class="text-amber-300">Nam Ca Sĩ Được Yêu Thích</strong> tại Làn Sóng Xanh 2022.
-                    </p>
-                    <div class="flex items-center gap-2 text-xs text-amber-400 font-medium">
-                        <i class="fa-solid fa-trophy"></i>
-                        <span>Top 10 Ca Khúc Được Yêu Thích</span>
-                    </div>
-                </div>
-
-                <div class="glass-card rounded-3xl p-7 relative group hover:-translate-y-1.5 transition-all duration-300 border-t-2 border-t-amber-500">
-                    <span class="inline-block px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-display font-bold text-sm mb-4">2023</span>
-                    <h3 class="font-display font-bold text-xl text-white mb-2">Giải Mai Vàng & EP "ĐẸP"</h3>
-                    <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-                        Chinh phục <strong class="text-amber-300">Giải Mai Vàng</strong> hạng mục Nam Ca Sĩ được yêu thích nhất. Trình làng EP <strong class="text-zinc-200">"ĐẸP"</strong> với hình ảnh trưởng thành, quyến rũ cùng bản hit <em>Em Là</em>.
-                    </p>
-                    <div class="flex items-center gap-2 text-xs text-rose-400 font-medium">
-                        <i class="fa-solid fa-award"></i>
-                        <span>Đề cử Nghệ Sĩ Mới Cống Hiến</span>
-                    </div>
-                </div>
-
-                <div class="glass-card rounded-3xl p-7 relative group hover:-translate-y-1.5 transition-all duration-300 border-t-2 border-t-orange-500">
-                    <span class="inline-block px-3 py-1 rounded-lg bg-orange-500/20 text-orange-300 font-display font-bold text-sm mb-4">2024</span>
-                    <h3 class="font-display font-bold text-xl text-white mb-2">Hiện Tượng "Chăm Hoa" & Sân Khấu Lớn</h3>
-                    <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-                        Gây sốt toàn quốc với <strong class="text-amber-300">"Chăm Hoa"</strong> và <strong class="text-zinc-200">"Đi Tìm Tình Yêu"</strong>. Chiếm lĩnh Top Trending YouTube Việt Nam và trở thành tâm điểm tại các đại nhạc hội lớn.
-                    </p>
-                    <div class="flex items-center gap-2 text-xs text-amber-400 font-medium">
-                        <i class="fa-solid fa-crown"></i>
-                        <span>Top 1 Trending YouTube Music</span>
-                    </div>
-                </div>
-
-                <div class="glass-card rounded-3xl p-7 relative group hover:-translate-y-1.5 transition-all duration-300 border-t-2 border-t-purple-500">
-                    <span class="inline-block px-3 py-1 rounded-lg bg-purple-500/20 text-purple-300 font-display font-bold text-sm mb-4">2025 – Nay</span>
-                    <h3 class="font-display font-bold text-xl text-white mb-2">Biểu Tượng Nghệ Thuật Đương Đại</h3>
-                    <p class="text-sm text-zinc-400 leading-relaxed mb-4">
-                        Khẳng định dấu ấn riêng biệt khi kết hợp âm nhạc đương đại với tinh thần văn hóa Việt, mở rộng sức ảnh hưởng tới khán giả quốc tế và giới thời trang cao cấp.
-                    </p>
-                    <div class="flex items-center gap-2 text-xs text-purple-300 font-medium">
-                        <i class="fa-solid fa-star"></i>
-                        <span>Biểu tượng thời trang & âm nhạc trẻ</span>
-                    </div>
-                </div>
+            <div id="discography-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Render bằng JS từ dữ liệu 6 bài hát của MONO -->
             </div>
         </div>
     </section>
 
-    <!-- MV / VIDEO & THƯ VIỆN PHONG CÁCH NGHỆ THUẬT (Không dùng ảnh chân dung người lạ) -->
-    <section id="mv-showcase" class="py-24 bg-zinc-950/70 border-t border-white/5">
+    <!-- ===================================================================== -->
+    <!-- MV / VIDEO & THƯ VIỆN PHONG CÁCH (CÓ TẢI ẢNH MONO & PHÓNG TO ẢNH)    -->
+    <!-- ===================================================================== -->
+    <section id="mv-showcase" class="py-24 relative bg-zinc-950/70 border-t border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
                 <div>
-                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-amber-400">MV / Video & Visual Concept</span>
-                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2">Thế Giới Thị Giác <span class="text-gradient-gold">MONO</span></h2>
+                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-amber-400">MV / Video & Thư Viện Phong Cách</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2">Hình Ảnh & <span class="text-gradient-gold">Video Chính Thức</span></h2>
                 </div>
                 <p class="text-zinc-400 text-sm max-w-md">
-                    Khám phá 3 kỷ nguyên thị giác tiêu biểu của MONO hoặc nhấn <strong class="text-amber-300">"Tải ảnh MONO"</strong> trên từng thẻ để thêm bộ sưu tập ảnh yêu thích của bạn.
+                    Bấm <strong class="text-amber-300">Tải ảnh MONO</strong> trên thẻ bất kỳ để chèn ảnh từ máy hoặc URL, và bấm vào thẻ để xem ảnh phóng to.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6" id="gallery-grid">
-                <!-- Thẻ 1: Kỷ nguyên Album 22 -->
-                <div class="group relative rounded-3xl overflow-hidden aspect-[4/5] glass-card border border-white/10 flex flex-col justify-between">
-                    <img id="gallery-img-0" src="" alt="Album 22 Visual" class="hidden absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                    
-                    <!-- Đồ họa Vector bìa Album 22 -->
-                    <div id="gallery-art-0" class="absolute inset-0 bg-gradient-to-b from-rose-950 via-zinc-900 to-obsidian flex flex-col items-center justify-center p-6">
-                        <div class="w-40 h-40 rounded-full border border-rose-500/40 flex items-center justify-center relative">
-                            <div class="w-28 h-28 rounded-full border border-amber-400/30 flex items-center justify-center">
-                                <span class="font-display font-bold text-6xl text-rose-500 tracking-tighter">22</span>
-                            </div>
+            <!-- Danh sách 6 thẻ MV / Video liên kết mở YouTube & Spotify -->
+            <div id="mv-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+                <!-- Render bằng JS -->
+            </div>
+
+            <!-- Thư viện phong cách 3 kỷ nguyên (tải ảnh MONO & xem ảnh phóng to) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div onclick="openStyleLightbox(0)" class="group relative rounded-3xl overflow-hidden aspect-[4/5] glass-card border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer flex flex-col justify-between">
+                    <img id="style-img-0" src="" alt="Phong cách Album 22" class="hidden absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div id="style-art-0" class="absolute inset-0 bg-gradient-to-b from-rose-950 via-zinc-900 to-obsidian flex flex-col items-center justify-center p-6">
+                        <div class="w-32 h-32 rounded-full border border-rose-500/40 flex items-center justify-center">
+                            <span class="font-display font-bold text-5xl text-rose-500 tracking-tighter">22</span>
                         </div>
-                        <p class="font-display text-xs tracking-[0.35em] text-zinc-400 mt-4 uppercase">Waiting For You Era</p>
+                        <p class="font-display text-xs tracking-[0.3em] text-zinc-400 mt-4 uppercase">Album 22 Style</p>
                     </div>
-
                     <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent pointer-events-none"></div>
-
                     <div class="relative z-10 p-5 flex justify-between items-center">
-                        <span class="px-3 py-1 rounded-full bg-rose-600/85 text-white text-[10px] uppercase tracking-wider font-semibold">Official MV • 120M+</span>
-                        <button onclick="openPhotoUploader(0)" class="px-3 py-1.5 rounded-full bg-black/70 hover:bg-amber-500 text-amber-300 hover:text-obsidian border border-amber-400/40 text-[11px] font-semibold transition-colors cursor-pointer">
-                            <i class="fa-solid fa-upload mr-1"></i> Tải ảnh
+                        <span class="px-3 py-1 rounded-full bg-rose-600/85 text-white text-[10px] uppercase tracking-wider font-semibold">Phong cách 01</span>
+                        <button onclick="event.stopPropagation(); openPhotoUploader('style-0')" class="px-3 py-1.5 rounded-full bg-black/75 hover:bg-amber-500 text-amber-300 hover:text-obsidian border border-amber-400/40 text-[11px] font-semibold transition-colors cursor-pointer">
+                            <i class="fa-solid fa-camera mr-1"></i> Tải ảnh MONO
                         </button>
                     </div>
-
-                    <div onclick="openGalleryModal(0)" class="relative z-10 p-6 cursor-pointer">
-                        <h3 class="font-display font-bold text-xl text-white group-hover:text-amber-300 transition-colors">Kỷ Nguyên Album "22"</h3>
-                        <p class="text-xs text-zinc-300 mt-1.5 line-clamp-2">Không gian ánh đèn neon hoài cổ cùng giai điệu R&B tự sự đầy cuốn hút của "Waiting For You".</p>
+                    <div class="relative z-10 p-6">
+                        <h3 class="font-display font-bold text-xl text-white">Retro Neon & Tự Sự "22"</h3>
+                        <p class="text-xs text-zinc-300 mt-1">Bấm để xem ảnh phóng to hoặc tải ảnh phong cách Album 22.</p>
                     </div>
                 </div>
 
-                <!-- Thẻ 2: Kỷ nguyên EP ĐẸP -->
-                <div class="group relative rounded-3xl overflow-hidden aspect-[4/5] glass-card border border-white/10 flex flex-col justify-between">
-                    <img id="gallery-img-1" src="" alt="EP ĐẸP Visual" class="hidden absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                    
-                    <!-- Đồ họa Vector bìa EP ĐẸP -->
-                    <div id="gallery-art-1" class="absolute inset-0 bg-gradient-to-b from-amber-950/80 via-zinc-900 to-obsidian flex flex-col items-center justify-center p-6">
-                        <div class="w-40 h-40 rounded-3xl rotate-45 border border-amber-400/40 flex items-center justify-center">
-                            <div class="-rotate-45 text-center">
-                                <span class="font-serif italic font-bold text-5xl text-gradient-gold">ĐẸP</span>
-                            </div>
+                <div onclick="openStyleLightbox(1)" class="group relative rounded-3xl overflow-hidden aspect-[4/5] glass-card border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer flex flex-col justify-between">
+                    <img id="style-img-1" src="" alt="Phong cách EP ĐẸP" class="hidden absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div id="style-art-1" class="absolute inset-0 bg-gradient-to-b from-amber-950/80 via-zinc-900 to-obsidian flex flex-col items-center justify-center p-6">
+                        <div class="w-32 h-32 rounded-3xl rotate-45 border border-amber-400/40 flex items-center justify-center">
+                            <span class="-rotate-45 font-serif italic font-bold text-5xl text-gradient-gold">ĐẸP</span>
                         </div>
-                        <p class="font-display text-xs tracking-[0.35em] text-zinc-400 mt-6 uppercase">Em Là • Cười Lên</p>
+                        <p class="font-display text-xs tracking-[0.3em] text-zinc-400 mt-6 uppercase">EP ĐẸP Era</p>
                     </div>
-
                     <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent pointer-events-none"></div>
-
                     <div class="relative z-10 p-5 flex justify-between items-center">
-                        <span class="px-3 py-1 rounded-full bg-amber-600/85 text-white text-[10px] uppercase tracking-wider font-semibold">High Fashion & Y2K</span>
-                        <button onclick="openPhotoUploader(1)" class="px-3 py-1.5 rounded-full bg-black/70 hover:bg-amber-500 text-amber-300 hover:text-obsidian border border-amber-400/40 text-[11px] font-semibold transition-colors cursor-pointer">
-                            <i class="fa-solid fa-upload mr-1"></i> Tải ảnh
+                        <span class="px-3 py-1 rounded-full bg-amber-600/85 text-white text-[10px] uppercase tracking-wider font-semibold">Phong cách 02</span>
+                        <button onclick="event.stopPropagation(); openPhotoUploader('style-1')" class="px-3 py-1.5 rounded-full bg-black/75 hover:bg-amber-500 text-amber-300 hover:text-obsidian border border-amber-400/40 text-[11px] font-semibold transition-colors cursor-pointer">
+                            <i class="fa-solid fa-camera mr-1"></i> Tải ảnh MONO
                         </button>
                     </div>
-
-                    <div onclick="openGalleryModal(1)" class="relative z-10 p-6 cursor-pointer">
-                        <h3 class="font-display font-bold text-xl text-white group-hover:text-amber-300 transition-colors">Tuyên Ngôn Thời Trang "ĐẸP"</h3>
-                        <p class="text-xs text-zinc-300 mt-1.5 line-clamp-2">Sự lột xác mạnh mẽ về tư duy hình ảnh hiện đại, phóng khoáng và tràn đầy năng lượng tích cực.</p>
+                    <div class="relative z-10 p-6">
+                        <h3 class="font-display font-bold text-xl text-white">Hiện Đại & Rạng Rỡ "ĐẸP"</h3>
+                        <p class="text-xs text-zinc-300 mt-1">Bấm để xem ảnh phóng to hoặc tải ảnh phong cách EP ĐẸP.</p>
                     </div>
                 </div>
 
-                <!-- Thẻ 3: Kỷ nguyên Chăm Hoa -->
-                <div class="group relative rounded-3xl overflow-hidden aspect-[4/5] glass-card border border-white/10 flex flex-col justify-between">
-                    <img id="gallery-img-2" src="" alt="Chăm Hoa Visual" class="hidden absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                    
-                    <!-- Đồ họa Vector Hoa Sen & Chăm Hoa -->
-                    <div id="gallery-art-2" class="absolute inset-0 bg-gradient-to-b from-purple-950/70 via-rose-950/50 to-obsidian flex flex-col items-center justify-center p-6">
-                        <svg class="w-40 h-40 text-amber-400" viewBox="0 0 120 120" fill="none">
+                <div onclick="openStyleLightbox(2)" class="group relative rounded-3xl overflow-hidden aspect-[4/5] glass-card border border-white/10 hover:border-amber-400/50 transition-all cursor-pointer flex flex-col justify-between">
+                    <img id="style-img-2" src="" alt="Phong cách Chăm Hoa" class="hidden absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div id="style-art-2" class="absolute inset-0 bg-gradient-to-b from-purple-950/70 via-rose-950/50 to-obsidian flex flex-col items-center justify-center p-6">
+                        <svg class="w-32 h-32 text-amber-400" viewBox="0 0 120 120" fill="none">
                             <path d="M60 20C72 42 72 68 60 88C48 68 48 42 60 20Z" stroke="#F59E0B" stroke-width="2" fill="rgba(245,158,11,0.12)"/>
                             <path d="M60 88C40 76 28 56 32 36C48 44 58 64 60 88Z" stroke="#FB7185" stroke-width="2" fill="rgba(251,113,133,0.12)"/>
                             <path d="M60 88C80 76 92 56 88 36C72 44 62 64 60 88Z" stroke="#FB7185" stroke-width="2" fill="rgba(251,113,133,0.12)"/>
                             <circle cx="60" cy="96" r="3" fill="#FDE68A"/>
                         </svg>
-                        <p class="font-display text-xs tracking-[0.35em] text-amber-300 mt-2 uppercase">Chăm Hoa • Heritage</p>
+                        <p class="font-display text-xs tracking-[0.3em] text-amber-300 mt-2 uppercase">Chăm Hoa Spirit</p>
                     </div>
-
                     <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent pointer-events-none"></div>
-
                     <div class="relative z-10 p-5 flex justify-between items-center">
-                        <span class="px-3 py-1 rounded-full bg-purple-600/85 text-white text-[10px] uppercase tracking-wider font-semibold">Vietnamese Heritage</span>
-                        <button onclick="openPhotoUploader(2)" class="px-3 py-1.5 rounded-full bg-black/70 hover:bg-amber-500 text-amber-300 hover:text-obsidian border border-amber-400/40 text-[11px] font-semibold transition-colors cursor-pointer">
-                            <i class="fa-solid fa-upload mr-1"></i> Tải ảnh
+                        <span class="px-3 py-1 rounded-full bg-purple-600/85 text-white text-[10px] uppercase tracking-wider font-semibold">Phong cách 03</span>
+                        <button onclick="event.stopPropagation(); openPhotoUploader('style-2')" class="px-3 py-1.5 rounded-full bg-black/75 hover:bg-amber-500 text-amber-300 hover:text-obsidian border border-amber-400/40 text-[11px] font-semibold transition-colors cursor-pointer">
+                            <i class="fa-solid fa-camera mr-1"></i> Tải ảnh MONO
                         </button>
                     </div>
-
-                    <div onclick="openGalleryModal(2)" class="relative z-10 p-6 cursor-pointer">
-                        <h3 class="font-display font-bold text-xl text-white group-hover:text-amber-300 transition-colors">Bản Sắc Việt Trong "Chăm Hoa"</h3>
-                        <p class="text-xs text-zinc-300 mt-1.5 line-clamp-2">Tôn vinh nét đẹp dịu dàng người phụ nữ Việt qua chất liệu âm nhạc dân gian pha trộn đương đại.</p>
+                    <div class="relative z-10 p-6">
+                        <h3 class="font-display font-bold text-xl text-white">Di Sản & Sân Khấu "Chăm Hoa"</h3>
+                        <p class="text-xs text-zinc-300 mt-1">Bấm để xem ảnh phóng to hoặc tải ảnh phong cách Chăm Hoa.</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- FAN ZONE: GỬI LỜI NHẮN & KẾT NỐI FANCLUB -->
-    <section id="fanzone" class="py-24 relative">
+    <!-- ===================================================================== -->
+    <!-- BẢNG LỊCH DIỄN SẮP TỚI                                                -->
+    <!-- ===================================================================== -->
+    <section id="schedule" class="py-24 relative heritage-pattern border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-[0.25em] text-rose-400">Lịch Diễn Sắp Tới</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2">Điểm Hẹn <span class="text-gradient-gold">Cùng MONO</span></h2>
+                </div>
+                <p class="text-zinc-400 text-sm max-w-md">
+                    Cập nhật các đêm nhạc, đại nhạc hội và sự kiện sắp tới của MONO. Bấm đăng ký quan tâm để nhận nhắc lịch tại khu vực Fanclub.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-card rounded-3xl p-7 border border-white/10 flex flex-col justify-between gap-6">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold mb-4">25 / 12 • TP. HỒ CHÍ MINH</span>
+                        <h3 class="font-display font-bold text-xl text-white">Live Concert Đêm Giáng Sinh</h3>
+                        <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Sân khấu âm nhạc đặc biệt với các bản phối live từ Album "22", EP "ĐẸP" và "Chăm Hoa".</p>
+                    </div>
+                    <button onclick="focusFanclubWithEvent('Live Concert TP.HCM (25/12)')" class="w-full py-2.5 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-obsidian border border-amber-500/40 font-display font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+                        Đăng ký quan tâm sự kiện
+                    </button>
+                </div>
+
+                <div class="glass-card rounded-3xl p-7 border border-white/10 flex flex-col justify-between gap-6">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold mb-4">31 / 12 • HÀ NỘI</span>
+                        <h3 class="font-display font-bold text-xl text-white">Countdown Đại Nhạc Hội Năm Mới</h3>
+                        <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Đếm ngược chào năm mới cùng hàng chục nghìn khán giả thủ đô và những màn trình diễn bùng nổ.</p>
+                    </div>
+                    <button onclick="focusFanclubWithEvent('Countdown Hà Nội (31/12)')" class="w-full py-2.5 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-obsidian border border-amber-500/40 font-display font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+                        Đăng ký quan tâm sự kiện
+                    </button>
+                </div>
+
+                <div class="glass-card rounded-3xl p-7 border border-white/10 flex flex-col justify-between gap-6">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold mb-4">08 / 01 • ĐÀ NẴNG</span>
+                        <h3 class="font-display font-bold text-xl text-white">Beach Music Festival</h3>
+                        <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Không gian âm nhạc ngoài trời bên bờ biển với những giai điệu mùa hè đầy năng lượng.</p>
+                    </div>
+                    <button onclick="focusFanclubWithEvent('Beach Music Festival Đà Nẵng (08/01)')" class="w-full py-2.5 px-4 rounded-xl bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-obsidian border border-amber-500/40 font-display font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer">
+                        Đăng ký quan tâm sự kiện
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- FANCLUB & FANWALL TƯƠNG TÁC                                           -->
+    <!-- ===================================================================== -->
+    <section id="fanzone" class="py-24 relative bg-zinc-950/70 border-t border-white/5">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-xs font-semibold uppercase tracking-[0.25em] text-rose-400">Cộng Đồng Người Hâm Mộ</span>
-                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2">Gửi Lời Yêu Thương Tới <span class="text-gradient-gold">MONO</span></h2>
+                <span class="text-xs font-semibold uppercase tracking-[0.25em] text-rose-400">Fanclub & Fanwall</span>
+                <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2">Gửi Lời Nhắn Tới <span class="text-gradient-gold">MONO</span></h2>
                 <p class="text-zinc-400 text-sm mt-3">
-                    Để lại lời chúc, cảm nhận về âm nhạc của MONO hoặc đăng ký nhận thông tin lịch diễn mới nhất từ Fanclub.
+                    Đăng lời nhắn, chia sẻ ca khúc MONO yêu thích và lưu lại trên bảng tin cộng đồng người hâm mộ.
                 </p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                <!-- Form gửi lời nhắn & Mạng xã hội -->
+                <!-- Form đăng lời nhắn -->
                 <div class="lg:col-span-5 space-y-6">
                     <form id="fan-message-form" class="glass-card-gold rounded-3xl p-8 space-y-5">
                         <h3 class="font-display font-bold text-xl text-white flex items-center gap-2">
@@ -825,11 +574,11 @@
                         </div>
 
                         <div>
-                            <label for="fan-song" class="block text-xs font-medium text-zinc-300 mb-1.5">Ca khúc MONO bạn yêu thích nhất</label>
+                            <label for="fan-song" class="block text-xs font-medium text-zinc-300 mb-1.5">Ca khúc MONO yêu thích nhất</label>
                             <select id="fan-song" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-white/15 text-white text-sm focus:outline-none focus:border-amber-400 transition-colors">
                                 <option value="Waiting For You">Waiting For You</option>
-                                <option value="Chăm Hoa">Chăm Hoa</option>
                                 <option value="Em Là">Em Là</option>
+                                <option value="Chăm Hoa">Chăm Hoa</option>
                                 <option value="Đi Tìm Tình Yêu">Đi Tìm Tình Yêu</option>
                                 <option value="Quên Anh Đi">Quên Anh Đi</option>
                                 <option value="Cười Lên">Cười Lên</option>
@@ -838,66 +587,56 @@
 
                         <div>
                             <label for="fan-content" class="block text-xs font-medium text-zinc-300 mb-1.5">Lời nhắn gửi MONO *</label>
-                            <textarea id="fan-content" rows="3" required placeholder="Chia sẻ cảm xúc của bạn dành cho âm nhạc của MONO..." class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-amber-400 transition-colors resize-none"></textarea>
+                            <textarea id="fan-content" rows="3" required placeholder="Chia sẻ cảm nhận hoặc lịch diễn bạn quan tâm..." class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-amber-400 transition-colors resize-none"></textarea>
                         </div>
 
                         <div class="flex items-center gap-2.5">
                             <input type="checkbox" id="join-fanclub" class="w-4 h-4 rounded accent-rose-600">
-                            <label for="join-fanclub" class="text-xs text-zinc-300 cursor-pointer">Đăng ký nhận thông báo lịch diễn & sản phẩm mới của MONO</label>
+                            <label for="join-fanclub" class="text-xs text-zinc-300 cursor-pointer">Thành viên Fanclub MONO</label>
                         </div>
 
-                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-semibold text-sm tracking-wide shadow-lg shadow-rose-900/40 transition-all active:scale-95">
-                            Đăng lời nhắn ngay
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-semibold text-sm tracking-wide shadow-lg shadow-rose-900/40 transition-all active:scale-95 cursor-pointer">
+                            Đăng lời nhắn
                         </button>
                     </form>
 
-                    <!-- Các kênh mạng xã hội chính thức -->
+                    <!-- Nút mở nhanh Spotify & YouTube chính thức -->
                     <div class="glass-card rounded-3xl p-6">
-                        <p class="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-4">Kênh Chính Thức Của MONO</p>
-                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                            <a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-red-600/20 border border-white/10 hover:border-red-500/40 text-xs font-medium text-zinc-200 transition-all">
-                                <i class="fa-brands fa-youtube text-red-500 text-base"></i>
-                                <span>YouTube</span>
+                        <p class="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-4">Kênh Nghe Nhạc & Video Chính Thức</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <a href="https://open.spotify.com/track/5hkAuvgkOrd4KpDOlCNsvW?si=l36PNmVnQfqbq1KhS1rdBw&utm_source=copy-link&sci=spotify%3Acard-config%3A614RkICRyE0nm4FKb1YlsG" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-xs font-bold text-emerald-300 transition-all">
+                                <i class="fa-brands fa-spotify text-base"></i>
+                                <span>Mở Spotify MONO</span>
                             </a>
-                            <a href="https://open.spotify.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-emerald-600/20 border border-white/10 hover:border-emerald-500/40 text-xs font-medium text-zinc-200 transition-all">
-                                <i class="fa-brands fa-spotify text-emerald-400 text-base"></i>
-                                <span>Spotify</span>
-                            </a>
-                            <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-pink-600/20 border border-white/10 hover:border-pink-500/40 text-xs font-medium text-zinc-200 transition-all">
-                                <i class="fa-brands fa-tiktok text-pink-400 text-base"></i>
-                                <span>TikTok</span>
-                            </a>
-                            <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-amber-600/20 border border-white/10 hover:border-amber-500/40 text-xs font-medium text-zinc-200 transition-all">
-                                <i class="fa-brands fa-instagram text-amber-400 text-base"></i>
-                                <span>Instagram</span>
-                            </a>
-                            <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-blue-600/20 border border-white/10 hover:border-blue-500/40 text-xs font-medium text-zinc-200 transition-all sm:col-span-2">
-                                <i class="fa-brands fa-facebook text-blue-400 text-base"></i>
-                                <span>Facebook Fanpage</span>
+                            <a href="https://youtu.be/okz5RIZRT0U?si=3c4KmXhfm07tLZjB" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 px-4 py-3 rounded-xl bg-rose-600/15 hover:bg-rose-600/25 border border-rose-500/40 text-xs font-bold text-rose-300 transition-all">
+                                <i class="fa-brands fa-youtube text-base"></i>
+                                <span>Mở YouTube MONO</span>
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Bảng tin lời nhắn của Fan (Fanwall) -->
+                <!-- Bảng tin Fanwall -->
                 <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-8 flex flex-col">
                     <div class="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
                         <div class="flex items-center gap-3">
                             <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
-                            <h3 class="font-display font-bold text-xl text-white">Bảng Tin Người Hâm Mộ</h3>
+                            <h3 class="font-display font-bold text-xl text-white">Bảng Tin Fanwall</h3>
                         </div>
                         <span id="message-count" class="px-3 py-1 rounded-full bg-white/10 text-xs font-medium text-amber-300">4 lời nhắn</span>
                     </div>
 
                     <div id="fanwall-list" class="space-y-4 max-h-[520px] overflow-y-auto pr-2">
-                        <!-- Các lời nhắn render bằng JS -->
+                        <!-- Render bằng JS -->
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- FOOTER -->
+    <!-- ===================================================================== -->
+    <!-- FOOTER                                                                -->
+    <!-- ===================================================================== -->
     <footer class="border-t border-white/10 bg-black/80 py-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
@@ -905,82 +644,96 @@
                     <span class="font-display font-bold text-white text-lg">M</span>
                 </div>
                 <div>
-                    <p class="font-display font-bold text-white tracking-widest">MONO OFFICIAL SITE</p>
-                    <p class="text-xs text-zinc-500">Tôn vinh nghệ sĩ Nguyễn Việt Hoàng & Âm nhạc Việt Nam đương đại</p>
+                    <p class="font-display font-bold text-white tracking-widest">MONO FAN SHOWCASE</p>
+                    <p class="text-xs text-zinc-500">Trang giới thiệu & cộng đồng người hâm mộ MONO</p>
                 </div>
             </div>
 
             <div class="flex flex-wrap justify-center gap-6 text-xs text-zinc-400">
+                <a href="#hero" class="hover:text-amber-400 transition-colors">Trang chủ</a>
                 <a href="#biography" class="hover:text-amber-400 transition-colors">Tiểu sử</a>
-                <a href="#discography" class="hover:text-amber-400 transition-colors">Âm nhạc</a>
-                <a href="#achievements" class="hover:text-amber-400 transition-colors">Giải thưởng</a>
+                <a href="#discography" class="hover:text-amber-400 transition-colors">Discography</a>
                 <a href="#mv-showcase" class="hover:text-amber-400 transition-colors">MV / Video</a>
                 <a href="#schedule" class="hover:text-amber-400 transition-colors">Lịch diễn</a>
                 <a href="#fanzone" class="hover:text-amber-400 transition-colors">Fanclub</a>
             </div>
 
             <p class="text-xs text-zinc-500 text-center md:text-right">
-                &copy; 2026 MONO Fan Showcase. Designed with <i class="fa-solid fa-heart text-rose-500"></i> for V-Pop.
+                &copy; 2026 MONO Fan Showcase.
             </p>
         </div>
     </footer>
 
-    <!-- MODAL TẢI ẢNH MONO (TỪ MÁY HOẶC DÁN LINK) -->
+    <!-- ===================================================================== -->
+    <!-- MODAL TẢI ẢNH MONO TÙY CHỈNH (TỪ MÁY HOẶC DÁN URL)                 -->
+    <!-- ===================================================================== -->
     <div id="upload-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
         <div class="glass-card-gold rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative space-y-5">
-            <button onclick="closeUploadModal()" aria-label="Đóng" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center transition-colors">
+            <button onclick="closeUploadModal()" aria-label="Đóng" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center transition-colors cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
             <div>
-                <span class="text-[11px] uppercase tracking-widest text-amber-400 font-semibold">Tùy chỉnh hình ảnh</span>
-                <h3 class="font-display font-bold text-2xl text-white mt-1">Cập Nhật Ảnh MONO</h3>
-                <p class="text-xs text-zinc-300 mt-1">Chọn ảnh MONO từ thiết bị của bạn hoặc dán trực tiếp đường dẫn ảnh chuẩn xác.</p>
+                <span class="text-[11px] uppercase tracking-widest text-amber-400 font-semibold">Cập nhật hình ảnh</span>
+                <h3 class="font-display font-bold text-2xl text-white mt-1">Tải Ảnh MONO</h3>
+                <p class="text-xs text-zinc-300 mt-1">Chọn file ảnh MONO từ thiết bị của bạn hoặc dán đường dẫn URL ảnh.</p>
             </div>
 
             <div class="space-y-4">
                 <button onclick="triggerDeviceFile()" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-semibold text-sm flex items-center justify-center gap-2.5 shadow-lg transition-all cursor-pointer">
                     <i class="fa-solid fa-folder-open"></i>
-                    <span>Chọn ảnh MONO từ thiết bị</span>
+                    <span>Chọn ảnh từ thiết bị</span>
                 </button>
 
                 <div class="relative flex py-1 items-center">
                     <div class="flex-grow border-t border-white/10"></div>
-                    <span class="flex-shrink mx-3 text-[11px] uppercase text-zinc-400">Hoặc dán link ảnh</span>
+                    <span class="flex-shrink mx-3 text-[11px] uppercase text-zinc-400">Hoặc dán URL ảnh</span>
                     <div class="flex-grow border-t border-white/10"></div>
                 </div>
 
                 <div class="flex gap-2">
                     <input type="url" id="custom-img-url" placeholder="https://..." class="flex-1 px-3.5 py-2.5 rounded-xl bg-black/60 border border-white/15 text-white text-xs focus:outline-none focus:border-amber-400">
-                    <button onclick="applyImageUrl()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian font-bold text-xs transition-colors">
+                    <button onclick="applyImageUrl()" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian font-bold text-xs transition-colors cursor-pointer">
                         Áp dụng
                     </button>
                 </div>
 
-                <button onclick="resetDefaultVector()" class="w-full py-2 text-xs text-zinc-400 hover:text-amber-300 underline transition-colors">
-                    Khôi phục đồ họa Vector MONO mặc định
+                <button onclick="resetDefaultVector()" class="w-full py-2 text-xs text-zinc-400 hover:text-amber-300 underline transition-colors cursor-pointer">
+                    Khôi phục đồ họa mặc định
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL XEM CHI TIẾT KỶ NGUYÊN NGHỆ THUẬT -->
-    <div id="gallery-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-        <div class="glass-card-gold rounded-3xl max-w-xl w-full p-8 shadow-2xl relative space-y-4">
-            <button onclick="closeGalleryModal()" aria-label="Đóng cửa sổ" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-black/60 hover:bg-rose-600 text-white flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <span id="modal-tag" class="inline-block w-fit px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold uppercase tracking-wider"></span>
-            <h3 id="modal-title" class="font-display font-bold text-2xl sm:text-3xl text-white"></h3>
-            <p id="modal-desc" class="text-sm text-zinc-300 leading-relaxed"></p>
-            <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-zinc-400">
-                <span><i class="fa-solid fa-compact-disc text-rose-400 mr-1.5"></i>MONO Official Visual Concept</span>
-                <a href="#discography" onclick="closeGalleryModal()" class="text-amber-400 hover:underline font-semibold">Nghe nhạc ngay →</a>
+    <!-- ===================================================================== -->
+    <!-- MODAL XEM ẢNH PHÓNG TO (LIGHTBOX)                                     -->
+    <!-- ===================================================================== -->
+    <div id="lightbox-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <div class="glass-card-gold rounded-3xl max-w-2xl w-full p-6 shadow-2xl relative space-y-4">
+            <div class="flex items-center justify-between gap-4">
+                <div>
+                    <span id="lightbox-tag" class="text-[11px] uppercase tracking-widest text-amber-400 font-semibold">Thư viện phong cách</span>
+                    <h3 id="lightbox-title" class="font-display font-bold text-xl text-white">Tiêu đề ảnh</h3>
+                </div>
+                <button onclick="closeLightboxModal()" aria-label="Đóng ảnh phóng to" class="w-10 h-10 rounded-full bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="lightbox-preview" class="rounded-2xl overflow-hidden bg-zinc-950 border border-white/10 min-h-[320px] flex items-center justify-center p-4">
+                <!-- Nội dung ảnh phóng to hoặc đồ họa kỷ nguyên render động -->
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-1">
+                <p id="lightbox-desc" class="text-xs text-zinc-300"></p>
+                <button id="lightbox-upload-btn" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-obsidian font-bold text-xs shrink-0 transition-colors cursor-pointer">
+                    <i class="fa-solid fa-camera mr-1"></i> Tải ảnh MONO
+                </button>
             </div>
         </div>
     </div>
 
-    <!-- TOAST NOTIFICATION -->
+    <!-- TOAST THÔNG BÁO -->
     <div id="toast-box" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="glass-card-gold px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 border border-amber-400/40">
             <div class="w-8 h-8 rounded-full bg-gradient-to-r from-rose-600 to-amber-500 flex items-center justify-center text-white text-xs shrink-0">
@@ -990,304 +743,171 @@
         </div>
     </div>
 
-    <!-- JAVASCRIPT XỬ LÝ TƯƠNG TÁC -->
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT: DỮ LIỆU 6 BÀI HÁT CHÍNH XÁC & TƯƠNG TÁC GIAO DIỆN         -->
+    <!-- ===================================================================== -->
     <script>
-        // 1. Dữ liệu danh sách bài hát nổi bật của MONO (dùng huy hiệu nghệ thuật thay vì ảnh người lạ)
-        const songs = [
+        // Danh sách 6 bài hát nổi bật của MONO với đúng liên kết Spotify & YouTube
+        const monoTracks = [
             {
                 title: "Waiting For You",
-                album: "Album 22 • 2022",
+                release: "Album 22 • 2022",
                 badge: "22",
-                year: "2022",
                 gradient: "from-rose-700 to-amber-600",
-                duration: "04:25",
-                durationSec: 265,
-                views: "120M+ Views",
+                youtubeId: "okz5RIZRT0U",
+                youtubeUrl: "https://youtu.be/okz5RIZRT0U?si=3c4KmXhfm07tLZjB",
+                spotifyUrl: "https://open.spotify.com/track/5hkAuvgkOrd4KpDOlCNsvW?si=l36PNmVnQfqbq1KhS1rdBw&utm_source=copy-link&sci=spotify%3Acard-config%3A614RkICRyE0nm4FKb1YlsG",
                 quote: "“Chiều hoàng hôn buông dần phai, anh vẫn đứng đây chờ em dưới ánh đèn mờ...”"
             },
             {
                 title: "Em Là",
-                album: "EP ĐẸP • 2023",
+                release: "EP ĐẸP • 2023",
                 badge: "ĐẸP",
-                year: "2023",
                 gradient: "from-amber-600 to-rose-700",
-                duration: "03:42",
-                durationSec: 222,
-                views: "45M+ Views",
+                youtubeId: "bpOwZ68fcQE",
+                youtubeUrl: "https://youtu.be/bpOwZ68fcQE?si=IJeH3zN8TD7ol3lO",
+                spotifyUrl: "https://open.spotify.com/track/6A1IbMKwjvXibcrU1sdqKH?si=L3tqKJdESN63zLRob-wzVQ&utm_source=copy-link&sci=spotify%3Acard-config%3A2A7XAoFU01vhdLb3OoBGBl",
                 quote: "“Em là ánh nắng ban mai sưởi ấm những ngày đông lạnh giá trong anh...”"
             },
             {
                 title: "Chăm Hoa",
-                album: "Single • 2024",
+                release: "Single • 2024",
                 badge: "HOA",
-                year: "2024",
                 gradient: "from-pink-600 to-amber-500",
-                duration: "03:58",
-                durationSec: 238,
-                views: "62M+ Views",
+                youtubeId: "WCm2elbTEZQ",
+                youtubeUrl: "https://youtu.be/WCm2elbTEZQ?si=bzsGo1B0ugXjHK41",
+                spotifyUrl: "https://open.spotify.com/track/40pWxpbXoBYGPCiofujjZ6?si=y46pYwvMSwiQ4cIbSclqAw&utm_source=copy-link&sci=spotify%3Acard-config%3A5Wf8hfDYzzbRWWl1m1KT0U",
                 quote: "“Nâng niu từng cánh hoa thơm, như cách anh trân trọng nụ cười rạng rỡ của em...”"
             },
             {
                 title: "Đi Tìm Tình Yêu",
-                album: "Single • 2024",
+                release: "Single • 2024",
                 badge: "LOVE",
-                year: "2024",
                 gradient: "from-orange-600 to-rose-700",
-                duration: "03:30",
-                durationSec: 210,
-                views: "28M+ Views",
+                youtubeId: "GOSiWQlZdVU",
+                youtubeUrl: "https://youtu.be/GOSiWQlZdVU?si=i-J5Rydli1_ezhtE",
+                spotifyUrl: "https://open.spotify.com/track/4cdlZnUEuT8EYisPQkf01g?si=2Aga-oFTQtSOzWTmThgplw&utm_source=copy-link&sci=spotify%3Acard-config%3A5xJjkK2uBpGymnkZvtiFSv",
                 quote: "“Băng qua muôn trùng sóng gió, trái tim này vẫn kiên định đi tìm một tình yêu đích thực...”"
             },
             {
                 title: "Quên Anh Đi",
-                album: "Album 22 • 2022",
+                release: "Album 22 • 2022",
                 badge: "22",
-                year: "2022",
                 gradient: "from-rose-800 to-zinc-800",
-                duration: "04:10",
-                durationSec: 250,
-                views: "40M+ Views",
+                youtubeId: "j91oSWmr1f4",
+                youtubeUrl: "https://youtu.be/j91oSWmr1f4?si=qSwEwcKpy4JWnGxA",
+                spotifyUrl: "https://open.spotify.com/track/6oG0E8FNTzwsKpOWFq6Wq2?si=EU7Riz9CR2-7_aa46xvh5Q&utm_source=copy-link&sci=spotify%3Acard-config%3A4rg2n5zC1byw4od0lr4F7G",
                 quote: "“Nếu ký ức này làm em đau, hãy cứ quên anh đi như một giấc mơ thoáng qua...”"
             },
             {
                 title: "Cười Lên",
-                album: "EP ĐẸP • 2023",
+                release: "EP ĐẸP • 2023",
                 badge: "ĐẸP",
-                year: "2023",
                 gradient: "from-amber-500 to-orange-600",
-                duration: "03:18",
-                durationSec: 198,
-                views: "21M+ Views",
+                youtubeId: "jj6yNtyXdAg",
+                youtubeUrl: "https://youtu.be/jj6yNtyXdAg?si=_vdScqjnfcLiMhz6",
+                spotifyUrl: "https://open.spotify.com/track/3nbDOSLQiOQtFXHV4MdHxr?si=XTQ41P2iSJemZnPF8KfnfA&utm_source=copy-link&sci=spotify%3Acard-config%3A5mEr0xDDA1Rqr51Pm76FN0",
                 quote: "“Cười lên nhé vì cuộc đời này còn biết bao điều rực rỡ đang chờ ta phía trước!”"
             }
         ];
 
-        // 2. Dữ liệu Chi tiết Kỷ nguyên thị giác
-        const galleryItems = [
+        // Dữ liệu 3 thẻ phong cách cho lightbox
+        const styleCollections = [
             {
-                tag: "Album Debut '22' • 2022",
-                title: "Kỷ Nguyên Album '22' & Waiting For You",
-                desc: "Dấu mốc chào sân ấn tượng của MONO (Nguyễn Việt Hoàng) với không gian âm nhạc R&B/Pop hoài cổ, ánh đèn sân khấu đỏ rượu vang đầy mê hoặc và bản hit quốc dân đạt hơn 120 triệu lượt xem."
+                tag: "Phong cách 01 • Album 22",
+                title: "Retro Neon & Tự Sự \"22\"",
+                desc: "Không gian ánh đèn trầm ấm cùng tinh thần tự sự đặc trưng của album đầu tay.",
+                imgId: "style-img-0",
+                uploadKey: "style-0",
+                badge: "22",
+                gradient: "from-rose-900 to-zinc-950"
             },
             {
-                tag: "EP 'ĐẸP' • 2023",
-                title: "Tuyên Ngôn Thời Trang & Năng Lượng 'ĐẸP'",
-                desc: "Hình ảnh trưởng thành, phóng khoáng kết hợp phong cách thời trang Y2K và High-Fashion độc bản. EP 'ĐẸP' truyền tải thông điệp yêu đời, tự tin qua các ca khúc Em Là và Cười Lên."
+                tag: "Phong cách 02 • EP ĐẸP",
+                title: "Hiện Đại & Rạng Rỡ \"ĐẸP\"",
+                desc: "Hình ảnh trẻ trung, phóng khoáng và tươi sáng qua các ca khúc trong EP ĐẸP.",
+                imgId: "style-img-1",
+                uploadKey: "style-1",
+                badge: "ĐẸP",
+                gradient: "from-amber-800 to-zinc-950"
             },
             {
-                tag: "Vietnamese Heritage • 2024",
-                title: "Bản Sắc Văn Hóa Việt Trong 'Chăm Hoa'",
-                desc: "Sự giao thoa tinh tế giữa chất liệu âm nhạc dân gian Việt Nam và nhịp điệu đương đại, tôn vinh vẻ đẹp dịu dàng, rạng rỡ của người phụ nữ Việt."
+                tag: "Phong cách 03 • Chăm Hoa",
+                title: "Di Sản & Sân Khấu \"Chăm Hoa\"",
+                desc: "Sự kết hợp giữa nét đẹp văn hóa Việt và phong thái trình diễn sân khấu cuốn hút.",
+                imgId: "style-img-2",
+                uploadKey: "style-2",
+                badge: "HOA",
+                gradient: "from-purple-900 to-zinc-950"
             }
         ];
 
-        // 3. Dữ liệu lời nhắn mẫu trên Fanwall
-        let fanMessages = [
-            {
-                name: "Khánh Linh (TP.HCM)",
-                song: "Chăm Hoa",
-                content: "Giai điệu Chăm Hoa vừa tươi sáng vừa mang nét Việt Nam rất duyên. Nghe mỗi sáng thấy yêu đời hẳn!",
-                time: "15 phút trước",
-                isMember: true
-            },
-            {
-                name: "Hoàng Nam (Hà Nội)",
-                song: "Waiting For You",
-                content: "Từ lúc album 22 ra mắt đến giờ vẫn replay Waiting For You mỗi đêm. Chúc MONO ngày càng bùng nổ hơn nữa!",
-                time: "2 giờ trước",
-                isMember: true
-            },
-            {
-                name: "Thảo Vy (Đà Nẵng)",
-                song: "Em Là",
-                content: "Xem MONO diễn live trên sân khấu thực sự cuốn hút, năng lượng tích cực lan tỏa tới từng khán giả.",
-                time: "1 ngày trước",
-                isMember: false
-            },
-            {
-                name: "Tuấn Kiệt (Thái Bình)",
-                song: "Đi Tìm Tình Yêu",
-                content: "Tự hào người con Thái Bình! Mong sớm được thấy concert riêng hoành tráng của MONO.",
-                time: "2 ngày trước",
-                isMember: true
-            }
-        ];
-
-        // Trạng thái trình phát nhạc
-        let currentSongIndex = 0;
-        let isPlaying = false;
-        let currentSeconds = 82;
-        let playerInterval = null;
-
-        // DOM Elements
-        const playlistContainer = document.getElementById('playlist-container');
-        const vinylRecord = document.getElementById('vinyl-record');
-        const audioVisualizer = document.getElementById('audio-visualizer');
-        const playPauseBtn = document.getElementById('play-pause-btn');
-        const playPauseIcon = document.getElementById('play-pause-icon');
-        const playerAlbum = document.getElementById('player-album');
-        const playerTitle = document.getElementById('player-title');
-        const playerQuote = document.getElementById('player-quote');
-        const playerDiscBadge = document.getElementById('player-disc-badge');
-        const playerDiscSub = document.getElementById('player-disc-sub');
-        const songProgressBar = document.getElementById('song-progress-bar');
-        const currentTimeEl = document.getElementById('current-time');
-        const totalDurationEl = document.getElementById('total-duration');
-        const progressContainer = document.getElementById('progress-container');
-
-        // Hero Mini Player Elements
-        const heroMiniCover = document.getElementById('hero-mini-cover');
-        const heroMiniTitle = document.getElementById('hero-mini-title');
-        const heroMiniProgress = document.getElementById('hero-mini-progress');
-        const heroMiniIcon = document.getElementById('hero-mini-icon');
-
-        function formatTime(sec) {
-            const m = Math.floor(sec / 60).toString().padStart(2, '0');
-            const s = Math.floor(sec % 60).toString().padStart(2, '0');
-            return `${m}:${s}`;
-        }
-
-        function renderPlaylist() {
-            playlistContainer.innerHTML = songs.map((song, idx) => {
-                const active = idx === currentSongIndex;
-                return `
-                    <div onclick="playSongByIndex(${idx})" class="group cursor-pointer rounded-2xl p-4 sm:p-5 transition-all duration-300 flex items-center justify-between gap-4 ${active ? 'glass-card-gold border-amber-400/50 shadow-lg' : 'glass-card hover:bg-white/5'}">
-                        <div class="flex items-center gap-4 min-w-0">
-                            <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${song.gradient} flex items-center justify-center relative shrink-0 border border-white/15 font-display font-bold text-white text-xs tracking-wider">
-                                <span>${song.badge}</span>
-                                <div class="absolute inset-0 rounded-xl bg-black/45 flex items-center justify-center ${active && isPlaying ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'} transition-opacity">
-                                    <i class="fa-solid ${active && isPlaying ? 'fa-pause' : 'fa-play'} text-white text-xs"></i>
-                                </div>
-                            </div>
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-2">
-                                    <h4 class="font-display font-bold text-base sm:text-lg truncate ${active ? 'text-amber-300' : 'text-white group-hover:text-amber-200'}">${song.title}</h4>
-                                    ${active ? '<span class="px-2 py-0.5 rounded-full bg-rose-600/30 text-rose-300 text-[10px] font-semibold">Đang chọn</span>' : ''}
-                                </div>
-                                <p class="text-xs text-zinc-400 truncate mt-0.5">${song.album} • <span class="text-amber-400/80">${song.views}</span></p>
-                            </div>
+        // Render danh sách 6 bản hit (chỉ có nút mở thẳng Spotify hoặc YouTube)
+        function renderDiscography() {
+            const container = document.getElementById('discography-list');
+            container.innerHTML = monoTracks.map((track, idx) => `
+                <div class="glass-card rounded-2xl p-5 border border-white/10 hover:border-amber-400/40 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-center gap-4 min-w-0">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${track.gradient} flex items-center justify-center shrink-0 font-display font-bold text-white text-xs tracking-wider border border-white/15">
+                            <span>${String(idx + 1).padStart(2, '0')}</span>
                         </div>
-                        <div class="flex items-center gap-4 shrink-0">
-                            <span class="text-xs font-mono text-zinc-400 hidden sm:inline">${song.duration}</span>
-                            <button aria-label="Phát bài ${song.title}" class="w-9 h-9 rounded-full ${active ? 'bg-amber-500 text-obsidian' : 'bg-white/5 text-zinc-300 group-hover:bg-rose-600 group-hover:text-white'} flex items-center justify-center transition-colors">
-                                <i class="fa-solid ${active && isPlaying ? 'fa-pause' : 'fa-play'} text-xs"></i>
-                            </button>
+                        <div class="min-w-0">
+                            <h3 class="font-display font-bold text-lg text-white truncate">${track.title}</h3>
+                            <p class="text-xs text-zinc-400 mt-0.5">${track.release}</p>
                         </div>
                     </div>
-                `;
-            }).join('');
+
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <a href="${track.spotifyUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500 text-emerald-300 hover:text-obsidian border border-emerald-500/40 text-xs font-bold flex items-center gap-1.5 transition-colors">
+                            <i class="fa-brands fa-spotify text-sm"></i>
+                            <span>Spotify</span>
+                        </a>
+                        <a href="${track.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-rose-600/15 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/40 text-xs font-bold flex items-center gap-1.5 transition-colors">
+                            <i class="fa-brands fa-youtube text-sm"></i>
+                            <span>YouTube</span>
+                        </a>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        function loadSong(index, autoPlay = false) {
-            currentSongIndex = index;
-            const song = songs[index];
-            playerAlbum.textContent = song.album;
-            playerTitle.textContent = song.title;
-            playerQuote.textContent = song.quote;
-            playerDiscBadge.textContent = song.badge;
-            playerDiscSub.textContent = song.year;
-            totalDurationEl.textContent = song.duration;
+        // Render 6 thẻ MV / Video liên kết mở thẳng YouTube & Spotify
+        function renderMvCards() {
+            const grid = document.getElementById('mv-cards-grid');
+            grid.innerHTML = monoTracks.map(track => `
+                <div class="glass-card rounded-3xl overflow-hidden border border-white/10 hover:border-amber-400/40 transition-all flex flex-col justify-between">
+                    <a href="${track.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="block relative aspect-video bg-gradient-to-br ${track.gradient} overflow-hidden group">
+                        <img src="https://i.ytimg.com/vi/${track.youtubeId}/hqdefault.jpg" alt="${track.title} - MONO" onerror="this.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-black/20 to-transparent"></div>
+                        <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md text-[11px] font-semibold text-amber-300 border border-amber-500/30">
+                            <i class="fa-brands fa-youtube text-rose-500 mr-1"></i> Mở trên YouTube
+                        </span>
+                    </a>
 
-            // Đồng bộ Hero Mini Player
-            heroMiniCover.textContent = song.badge;
-            heroMiniTitle.textContent = `${song.title} - MONO`;
+                    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider text-rose-400 font-semibold">${track.release}</p>
+                            <h3 class="font-display font-bold text-lg text-white mt-0.5">${track.title} - MONO</h3>
+                            <p class="font-serif italic text-xs text-zinc-400 mt-2 line-clamp-2">${track.quote}</p>
+                        </div>
 
-            currentSeconds = autoPlay ? 0 : Math.floor(song.durationSec * 0.3);
-            updateProgressUI();
-
-            if (autoPlay) {
-                startPlayback();
-            } else {
-                renderPlaylist();
-            }
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-xs">
+                            <a href="${track.spotifyUrl}" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 font-bold flex items-center gap-1.5">
+                                <i class="fa-brands fa-spotify"></i> Mở Spotify
+                            </a>
+                            <a href="${track.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="text-rose-400 hover:text-rose-300 font-bold flex items-center gap-1.5">
+                                <i class="fa-brands fa-youtube"></i> Mở YouTube
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
         }
 
-        function updateProgressUI() {
-            const song = songs[currentSongIndex];
-            const percent = Math.min(100, (currentSeconds / song.durationSec) * 100);
-            songProgressBar.style.width = `${percent}%`;
-            heroMiniProgress.style.width = `${percent}%`;
-            currentTimeEl.textContent = formatTime(currentSeconds);
-        }
-
-        function startPlayback() {
-            isPlaying = true;
-            vinylRecord.classList.remove('vinyl-paused');
-            audioVisualizer.classList.add('playing');
-            playPauseIcon.classList.replace('fa-play', 'fa-pause');
-            playPauseIcon.classList.remove('ml-1');
-
-            heroMiniIcon.classList.replace('fa-play', 'fa-pause');
-            heroMiniIcon.classList.remove('ml-0.5');
-
-            clearInterval(playerInterval);
-            playerInterval = setInterval(() => {
-                currentSeconds++;
-                if (currentSeconds >= songs[currentSongIndex].durationSec) {
-                    nextSong();
-                } else {
-                    updateProgressUI();
-                }
-            }, 1000);
-            renderPlaylist();
-        }
-
-        function pausePlayback() {
-            isPlaying = false;
-            vinylRecord.classList.add('vinyl-paused');
-            audioVisualizer.classList.remove('playing');
-            playPauseIcon.classList.replace('fa-pause', 'fa-play');
-            playPauseIcon.classList.add('ml-1');
-
-            heroMiniIcon.classList.replace('fa-pause', 'fa-play');
-            heroMiniIcon.classList.add('ml-0.5');
-
-            clearInterval(playerInterval);
-            renderPlaylist();
-        }
-
-        function togglePlayPause() {
-            if (isPlaying) {
-                pausePlayback();
-            } else {
-                startPlayback();
-                showToast(`Đang phát: ${songs[currentSongIndex].title} - MONO`);
-            }
-        }
-
-        function playSongByIndex(index) {
-            if (index === currentSongIndex && isPlaying) {
-                pausePlayback();
-            } else {
-                loadSong(index, true);
-                showToast(`Đang phát: ${songs[index].title} - MONO`);
-            }
-        }
-
-        function nextSong() {
-            const nextIdx = (currentSongIndex + 1) % songs.length;
-            loadSong(nextIdx, true);
-        }
-
-        function prevSong() {
-            const prevIdx = (currentSongIndex - 1 + songs.length) % songs.length;
-            loadSong(prevIdx, true);
-        }
-
-        progressContainer.addEventListener('click', (e) => {
-            const rect = progressContainer.getBoundingClientRect();
-            const clickX = e.clientX - rect.left;
-            const ratio = Math.max(0, Math.min(1, clickX / rect.width));
-            currentSeconds = Math.floor(ratio * songs[currentSongIndex].durationSec);
-            updateProgressUI();
-        });
-
-        playPauseBtn.addEventListener('click', togglePlayPause);
-        document.getElementById('next-btn').addEventListener('click', nextSong);
-        document.getElementById('prev-btn').addEventListener('click', prevSong);
-
-        // 4. Tính năng Tải ảnh MONO tùy chỉnh (Không bao giờ hiển thị sai mặt người lạ)
-        let currentUploadTarget = 'hero'; // 'hero' hoặc 0, 1, 2
+        // =====================================================================
+        // TẢI ẢNH MONO TÙY CHỈNH (TỪ MÁY HOẶC DÁN URL) & XEM ẢNH PHÓNG TO
+        // =====================================================================
+        let currentUploadTarget = 'hero';
         const monoFileInput = document.getElementById('mono-file-input');
 
         function openPhotoUploader(target) {
@@ -1313,9 +933,9 @@
             if (!file) return;
             const reader = new FileReader();
             reader.onload = function(event) {
-                setCustomImage(currentUploadTarget, event.target.result);
+                applyImageSource(currentUploadTarget, event.target.result);
                 closeUploadModal();
-                showToast('Đã cập nhật ảnh MONO của bạn thành công!');
+                showToast('Đã cập nhật ảnh MONO từ thiết bị.');
             };
             reader.readAsDataURL(file);
             this.value = '';
@@ -1323,13 +943,16 @@
 
         function applyImageUrl() {
             const url = document.getElementById('custom-img-url').value.trim();
-            if (!url) return;
-            setCustomImage(currentUploadTarget, url);
+            if (!url) {
+                showToast('Vui lòng nhập đường dẫn URL ảnh hợp lệ.');
+                return;
+            }
+            applyImageSource(currentUploadTarget, url);
             closeUploadModal();
-            showToast('Đã cập nhật ảnh MONO từ đường dẫn!');
+            showToast('Đã cập nhật ảnh MONO từ URL.');
         }
 
-        function setCustomImage(target, src) {
+        function applyImageSource(target, src) {
             if (target === 'hero') {
                 const img = document.getElementById('hero-custom-img');
                 const art = document.getElementById('hero-vector-art');
@@ -1338,9 +961,10 @@
                 img.classList.remove('hidden');
                 art.classList.add('hidden');
                 floatBtn.classList.remove('hidden');
-            } else {
-                const img = document.getElementById(`gallery-img-${target}`);
-                const art = document.getElementById(`gallery-art-${target}`);
+            } else if (target.startsWith('style-')) {
+                const index = target.split('-')[1];
+                const img = document.getElementById(`style-img-${index}`);
+                const art = document.getElementById(`style-art-${index}`);
                 if (img && art) {
                     img.src = src;
                     img.classList.remove('hidden');
@@ -1354,40 +978,119 @@
                 document.getElementById('hero-custom-img').classList.add('hidden');
                 document.getElementById('hero-vector-art').classList.remove('hidden');
                 document.getElementById('hero-floating-upload-btn').classList.add('hidden');
-            } else {
-                const img = document.getElementById(`gallery-img-${currentUploadTarget}`);
-                const art = document.getElementById(`gallery-art-${currentUploadTarget}`);
+            } else if (currentUploadTarget.startsWith('style-')) {
+                const index = currentUploadTarget.split('-')[1];
+                const img = document.getElementById(`style-img-${index}`);
+                const art = document.getElementById(`style-art-${index}`);
                 if (img && art) {
                     img.classList.add('hidden');
                     art.classList.remove('hidden');
                 }
             }
             closeUploadModal();
-            showToast('Đã khôi phục đồ họa Vector MONO mặc định.');
+            showToast('Đã khôi phục đồ họa mặc định.');
         }
 
         document.getElementById('upload-modal').addEventListener('click', function(e) {
             if (e.target === this) closeUploadModal();
         });
 
-        // 5. Đặt vé lịch diễn
-        function bookTicket(showName) {
-            showToast(`Đã ghi nhận quan tâm vé: ${showName}`);
-            document.getElementById('fanzone').scrollIntoView({ behavior: 'smooth' });
+        // Modal xem ảnh phóng to
+        function openStyleLightbox(idx) {
+            const item = styleCollections[idx];
+            const imgEl = document.getElementById(item.imgId);
+            const preview = document.getElementById('lightbox-preview');
+
+            document.getElementById('lightbox-tag').textContent = item.tag;
+            document.getElementById('lightbox-title').textContent = item.title;
+            document.getElementById('lightbox-desc').textContent = item.desc;
+
+            const uploadBtn = document.getElementById('lightbox-upload-btn');
+            uploadBtn.onclick = () => {
+                closeLightboxModal();
+                openPhotoUploader(item.uploadKey);
+            };
+
+            if (imgEl && !imgEl.classList.contains('hidden') && imgEl.src) {
+                preview.innerHTML = `<img src="${escapeHTML(imgEl.src)}" alt="${escapeHTML(item.title)}" class="max-h-[65vh] w-auto object-contain rounded-xl">`;
+            } else {
+                preview.innerHTML = `
+                    <div class="w-full py-16 rounded-2xl bg-gradient-to-br ${item.gradient} flex flex-col items-center justify-center text-center p-6">
+                        <span class="font-display font-bold text-6xl text-gradient-gold tracking-wider">${item.badge}</span>
+                        <p class="text-xs uppercase tracking-[0.25em] text-zinc-300 mt-4">Chưa tải ảnh riêng — Bấm "Tải ảnh MONO" để thêm ảnh</p>
+                    </div>
+                `;
+            }
+
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
         }
 
-        // 6. Xử lý Fanwall & Form gửi lời nhắn
-        function renderFanwall() {
-            const fanwallList = document.getElementById('fanwall-list');
-            const messageCount = document.getElementById('message-count');
-            messageCount.textContent = `${fanMessages.length} lời nhắn`;
+        function closeLightboxModal() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
 
-            fanwallList.innerHTML = fanMessages.map(msg => `
+        document.getElementById('lightbox-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeLightboxModal();
+        });
+
+        // =====================================================================
+        // LỊCH DIỄN & FANWALL TƯƠNG TÁC
+        // =====================================================================
+        function focusFanclubWithEvent(eventName) {
+            const contentField = document.getElementById('fan-content');
+            if (!contentField.value.trim()) {
+                contentField.value = `Mình rất mong chờ tham gia sự kiện: ${eventName}!`;
+            }
+            document.getElementById('fanzone').scrollIntoView({ behavior: 'smooth' });
+            showToast(`Đã điền sẵn thông tin sự kiện ${eventName} vào khung lời nhắn.`);
+        }
+
+        let fanMessages = [
+            {
+                name: "Khánh Linh (TP.HCM)",
+                song: "Chăm Hoa",
+                content: "Ca khúc Chăm Hoa mang nét giai điệu tươi sáng và gần gũi rất riêng.",
+                time: "15 phút trước",
+                isMember: true
+            },
+            {
+                name: "Hoàng Nam (Hà Nội)",
+                song: "Waiting For You",
+                content: "Waiting For You vẫn là bản hit gắn liền với kỷ niệm album 22.",
+                time: "2 giờ trước",
+                isMember: true
+            },
+            {
+                name: "Thảo Vy (Đà Nẵng)",
+                song: "Em Là",
+                content: "Màu sắc của EP ĐẸP mang đến cảm giác trẻ trung và nhiều năng lượng.",
+                time: "1 ngày trước",
+                isMember: false
+            },
+            {
+                name: "Tuấn Kiệt (Thái Bình)",
+                song: "Đi Tìm Tình Yêu",
+                content: "Chúc MONO tiếp tục có thêm nhiều dự án âm nhạc và sân khấu ấn tượng.",
+                time: "2 ngày trước",
+                isMember: true
+            }
+        ];
+
+        function renderFanwall() {
+            const listEl = document.getElementById('fanwall-list');
+            const countEl = document.getElementById('message-count');
+            countEl.textContent = `${fanMessages.length} lời nhắn`;
+
+            listEl.innerHTML = fanMessages.map(msg => `
                 <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 hover:border-amber-500/30 transition-colors">
                     <div class="flex items-start justify-between gap-2 mb-2">
                         <div class="flex items-center gap-2.5">
                             <div class="w-9 h-9 rounded-full bg-gradient-to-br from-rose-600 to-amber-500 flex items-center justify-center font-display font-bold text-white text-sm">
-                                ${msg.name.charAt(0).toUpperCase()}
+                                ${escapeHTML(msg.name.charAt(0).toUpperCase())}
                             </div>
                             <div>
                                 <div class="flex items-center gap-2">
@@ -1405,7 +1108,7 @@
         }
 
         function escapeHTML(str) {
-            return str.replace(/[&<>'"]/g, tag => ({
+            return String(str).replace(/[&<>'"]/g, tag => ({
                 '&': '&amp;',
                 '<': '&lt;',
                 '>': '&gt;',
@@ -1433,32 +1136,9 @@
 
             renderFanwall();
             this.reset();
-            showToast('Cảm ơn bạn! Lời nhắn đã được đăng lên Fanwall.');
+            showToast('Lời nhắn của bạn đã được đăng lên Fanwall.');
         });
 
-        // 7. Modal Chi tiết Kỷ nguyên
-        function openGalleryModal(idx) {
-            const item = galleryItems[idx];
-            document.getElementById('modal-tag').textContent = item.tag;
-            document.getElementById('modal-title').textContent = item.title;
-            document.getElementById('modal-desc').textContent = item.desc;
-
-            const modal = document.getElementById('gallery-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeGalleryModal() {
-            const modal = document.getElementById('gallery-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        document.getElementById('gallery-modal').addEventListener('click', function(e) {
-            if (e.target === this) closeGalleryModal();
-        });
-
-        // 8. Toast thông báo
         let toastTimeout;
         function showToast(message) {
             const toastBox = document.getElementById('toast-box');
@@ -1467,10 +1147,9 @@
             clearTimeout(toastTimeout);
             toastTimeout = setTimeout(() => {
                 toastBox.classList.add('translate-y-24', 'opacity-0');
-            }, 3200);
+            }, 3000);
         }
 
-        // 9. Thanh tiến trình đọc trang & Mobile Menu
         window.addEventListener('scroll', () => {
             const scrollTop = window.scrollY;
             const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -1497,9 +1176,9 @@
             link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
         });
 
-        // Khởi tạo giao diện ban đầu
         window.addEventListener('DOMContentLoaded', () => {
-            loadSong(0, false);
+            renderDiscography();
+            renderMvCards();
             renderFanwall();
         });
     </script>
