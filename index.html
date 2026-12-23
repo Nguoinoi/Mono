@@ -619,7 +619,7 @@
                             <label for="join-fanclub" class="text-xs text-zinc-300 cursor-pointer">Thành viên Fanclub MONO</label>
                         </div>
 
-                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-semibold text-sm tracking-wide shadow-lg shadow-rose-900/40 transition-all active:scale-95 cursor-pointer">
+                        <button type="submit" id="fan-submit-btn" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-600 to-amber-600 hover:from-rose-500 hover:to-amber-500 text-white font-semibold text-sm tracking-wide shadow-lg shadow-rose-900/40 transition-all active:scale-95 cursor-pointer">
                             Đăng lời nhắn
                         </button>
                     </form>
@@ -646,8 +646,9 @@
                         <div class="flex items-center gap-3">
                             <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
                             <h3 class="font-display font-bold text-xl text-white">Bảng Tin Fanwall</h3>
+                            <span id="cloud-status" class="text-[10px] px-2 py-0.5 rounded-full bg-zinc-800 text-zinc-400 border border-white/10">Đang kết nối...</span>
                         </div>
-                        <span id="message-count" class="px-3 py-1 rounded-full bg-white/10 text-xs font-medium text-amber-300">4 lời nhắn</span>
+                        <span id="message-count" class="px-3 py-1 rounded-full bg-white/10 text-xs font-medium text-amber-300">0 lời nhắn</span>
                     </div>
 
                     <div id="fanwall-list" class="space-y-4 max-h-[520px] overflow-y-auto pr-2">
@@ -1271,30 +1272,93 @@
             }[tag]));
         }
 
-        document.getElementById('fan-message-form').addEventListener('submit', function(e) {
+        // Nén ảnh trước khi lưu lên cơ sở dữ liệu đám mây để tải nhanh và không vượt giới hạn dung lượng
+        function compressImageDataUrl(dataUrl, maxWidth = 900, quality = 0.7) {
+            return new Promise(resolve => {
+                const img = new Image();
+                img.onload = () => {
+                    const scale = Math.min(1, maxWidth / img.width);
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    resolve(canvas.toDataURL('image/jpeg', quality));
+                };
+                img.onerror = () => resolve(dataUrl);
+                img.src = dataUrl;
+            });
+        }
+
+        document.getElementById('fan-message-form').addEventListener('submit', async function(e) {
             e.preventDefault();
             const nameInput = document.getElementById('fan-name');
             const songInput = document.getElementById('fan-song');
             const contentInput = document.getElementById('fan-content');
             const joinInput = document.getElementById('join-fanclub');
+            const submitBtn = document.getElementById('fan-submit-btn');
 
             if (!nameInput.value.trim() || !contentInput.value.trim()) return;
 
-            fanMessages.unshift({
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Đang lưu & đăng...';
+
+            // Chuẩn bị media (nén ảnh để lưu bền vững, video tạm thời giữ ở phiên xem hiện tại)
+            const preparedMedia = [];
+            let hasVideo = false;
+            for (const m of pendingFanMedia) {
+                if (m.type === 'image') {
+                    const compressed = await compressImageDataUrl(m.src);
+                    preparedMedia.push({ type: 'image', src: compressed, name: m.name || 'image.jpg' });
+                } else if (m.type === 'video') {
+                    hasVideo = true;
+                    preparedMedia.push({ type: 'video', src: m.src, name: m.name || 'video' });
+                }
+            }
+
+            const newPost = {
                 name: nameInput.value.trim(),
                 song: songInput.value,
                 content: contentInput.value.trim(),
                 time: "Vừa xong",
+                createdAt: Date.now(),
                 isMember: joinInput.checked,
-                media: [...pendingFanMedia]
-            });
+                media: preparedMedia
+            };
+
+            if (typeof window.saveFanPostToCloud === 'function') {
+                // Chỉ lưu ảnh nén lên Firestore (bỏ qua blob video vì không thể chia sẻ qua mạng)
+                const cloudMedia = preparedMedia.filter(item => item.type === 'image');
+                const saved = await window.saveFanPostToCloud({
+                    ...newPost,
+                    media: cloudMedia
+                });
+                if (!saved) {
+                    fanMessages.unshift(newPost);
+                    renderFanwall();
+                } else if (hasVideo) {
+                    showToast('Đã lưu lời nhắn & ảnh! Lưu ý: Video cục bộ cần host riêng để người khác xem.');
+                }
+            } else {
+                fanMessages.unshift(newPost);
+                renderFanwall();
+                showToast('Lời nhắn của bạn đã được đăng lên Fanwall.');
+            }
 
             pendingFanMedia = [];
             renderPendingMediaPreview();
-            renderFanwall();
             this.reset();
-            showToast('Lời nhắn của bạn đã được đăng lên Fanwall.');
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Đăng lời nhắn';
         });
+
+        // Expose hàm cập nhật cho module đám mây
+        window.setFanMessagesFromCloud = function(posts) {
+            if (Array.isArray(posts) && posts.length > 0) {
+                fanMessages = posts;
+            }
+            renderFanwall();
+        };
 
         let toastTimeout;
         function showToast(message) {
@@ -1338,6 +1402,109 @@
             renderMvCards();
             renderFanwall();
         });
+    </script>
+
+    <!-- KẾT NỐI LƯU TRỮ ĐÁM MÂY THỜI GIAN THỰC (FIREBASE FIRESTORE) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const statusBadge = document.getElementById('cloud-status');
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'mono-fanwall-app';
+        let db = null;
+        let currentUser = null;
+
+        async function initCloudFanwall() {
+            if (typeof __firebase_config === 'undefined') {
+                if (statusBadge) {
+                    statusBadge.textContent = 'Chế độ cục bộ';
+                    statusBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
+                }
+                return;
+            }
+
+            try {
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                db = getFirestore(app);
+
+                // Đăng nhập trước khi truy vấn dữ liệu
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+                currentUser = auth.currentUser;
+                if (!currentUser) return;
+
+                if (statusBadge) {
+                    statusBadge.textContent = 'Đã đồng bộ trực tuyến';
+                    statusBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+                }
+
+                // Lắng nghe dữ liệu công khai theo thời gian thực để ai có link cũng thấy
+                const postsRef = collection(db, 'artifacts', appId, 'public', 'data', 'fanwall_posts');
+                onSnapshot(
+                    postsRef,
+                    (snapshot) => {
+                        const posts = [];
+                        snapshot.forEach(docSnap => {
+                            const data = docSnap.data();
+                            posts.push({
+                                name: data.name || 'Người hâm mộ',
+                                song: data.song || 'Waiting For You',
+                                content: data.content || '',
+                                time: data.createdAt ? new Date(data.createdAt).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }) : 'Gần đây',
+                                createdAt: data.createdAt || 0,
+                                isMember: Boolean(data.isMember),
+                                media: Array.isArray(data.media) ? data.media : []
+                            });
+                        });
+                        // Sắp xếp bài mới nhất lên đầu bằng JavaScript
+                        posts.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                        if (typeof window.setFanMessagesFromCloud === 'function') {
+                            window.setFanMessagesFromCloud(posts);
+                        }
+                    },
+                    (error) => {
+                        console.error('Lỗi đồng bộ Fanwall:', error);
+                        if (statusBadge) {
+                            statusBadge.textContent = 'Lỗi đồng bộ';
+                            statusBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/30';
+                        }
+                    }
+                );
+            } catch (err) {
+                console.error('Không thể khởi tạo lưu trữ đám mây:', err);
+                if (statusBadge) {
+                    statusBadge.textContent = 'Chế độ cục bộ';
+                    statusBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
+                }
+            }
+        }
+
+        // Lưu bài đăng mới lên đám mây chung
+        window.saveFanPostToCloud = async function(postData) {
+            if (!db || !currentUser) return false;
+            try {
+                const postsRef = collection(db, 'artifacts', appId, 'public', 'data', 'fanwall_posts');
+                await addDoc(postsRef, postData);
+                if (typeof showToast === 'function') {
+                    showToast('Đã lưu lên Fanwall chung — ai có link đều xem được!');
+                }
+                return true;
+            } catch (err) {
+                console.error('Lỗi khi lưu bài đăng:', err);
+                if (typeof showToast === 'function') {
+                    showToast('Không thể lưu lên đám mây, tạm hiển thị trên máy của bạn.');
+                }
+                return false;
+            }
+        };
+
+        initCloudFanwall();
     </script>
 </body>
 </html>
