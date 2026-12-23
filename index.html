@@ -1415,17 +1415,36 @@
         let db = null;
         let currentUser = null;
 
+        // CẤU HÌNH ĐÁM MÂY DỰ PHÒNG (Điền mã từ Firebase Console nếu bạn mang file HTML đi đăng ở web khác)
+        const manualFirebaseConfig = null;
+        /* Ví dụ sau khi lấy từ Firebase Console:
+        const manualFirebaseConfig = {
+            apiKey: "AIzaSy...",
+            authDomain: "ten-du-an.firebaseapp.com",
+            projectId: "ten-du-an",
+            storageBucket: "ten-du-an.appspot.com",
+            messagingSenderId: "123456789",
+            appId: "1:123456789:web:abcdef"
+        };
+        */
+
         async function initCloudFanwall() {
-            if (typeof __firebase_config === 'undefined') {
+            let firebaseConfig = null;
+            if (typeof __firebase_config !== 'undefined') {
+                firebaseConfig = JSON.parse(__firebase_config);
+            } else if (manualFirebaseConfig) {
+                firebaseConfig = manualFirebaseConfig;
+            }
+
+            if (!firebaseConfig) {
                 if (statusBadge) {
-                    statusBadge.textContent = 'Chế độ cục bộ';
+                    statusBadge.textContent = 'Chế độ cục bộ (chỉ mình bạn thấy)';
                     statusBadge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30';
                 }
                 return;
             }
 
             try {
-                const firebaseConfig = JSON.parse(__firebase_config);
                 const app = initializeApp(firebaseConfig);
                 const auth = getAuth(app);
                 db = getFirestore(app);
