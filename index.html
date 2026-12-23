@@ -83,6 +83,15 @@
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
+
+        /* Cơ chế chống tải xuống và sao chép cho ảnh trên Fanwall */
+        .protected-media-img {
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-touch-callout: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
     </style>
 </head>
 <body class="bg-obsidian text-zinc-100 font-sans antialiased selection:bg-rose-600 selection:text-white overflow-x-hidden">
@@ -590,6 +599,21 @@
                             <textarea id="fan-content" rows="3" required placeholder="Chia sẻ cảm nhận hoặc lịch diễn bạn quan tâm..." class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 text-white placeholder-zinc-500 text-sm focus:outline-none focus:border-amber-400 transition-colors resize-none"></textarea>
                         </div>
 
+                        <!-- Đính kèm Ảnh hoặc Video -->
+                        <div class="space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <label class="text-xs font-medium text-zinc-300">Đính kèm ảnh / video (tuỳ chọn)</label>
+                                <span class="text-[10px] text-amber-400/90"><i class="fa-solid fa-shield-halved mr-1"></i>Ảnh được bảo vệ chống tải</span>
+                            </div>
+                            <input type="file" id="fan-media-input" accept="image/*,video/*" multiple class="hidden">
+                            <button type="button" onclick="document.getElementById('fan-media-input').click()" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-dashed border-amber-400/40 text-amber-300 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                                <i class="fa-solid fa-photo-film"></i>
+                                <span>Chọn ảnh hoặc video từ thiết bị</span>
+                            </button>
+                            <!-- Khu vực xem trước ảnh/video trước khi gửi -->
+                            <div id="fan-media-preview" class="hidden grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1"></div>
+                        </div>
+
                         <div class="flex items-center gap-2.5">
                             <input type="checkbox" id="join-fanclub" class="w-4 h-4 rounded accent-rose-600">
                             <label for="join-fanclub" class="text-xs text-zinc-300 cursor-pointer">Thành viên Fanclub MONO</label>
@@ -1010,6 +1034,7 @@
                 closeLightboxModal();
                 openPhotoUploader(item.uploadKey);
             };
+            uploadBtn.classList.remove('hidden');
 
             if (imgEl && !imgEl.classList.contains('hidden') && imgEl.src) {
                 preview.innerHTML = `<img src="${escapeHTML(imgEl.src)}" alt="${escapeHTML(item.title)}" class="max-h-[65vh] w-auto object-contain rounded-xl">`;
@@ -1021,6 +1046,40 @@
                     </div>
                 `;
             }
+
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // Thông báo khi người dùng cố gắng chuột phải / lưu ảnh được bảo vệ trên Fanwall
+        function blockProtectedMediaAction(e) {
+            if (e) e.preventDefault();
+            showToast('Ảnh được bảo vệ, không cho phép tải xuống.');
+            return false;
+        }
+
+        // Xem ảnh phóng to từ Fanwall với đầy đủ cơ chế chống tải xuống
+        function openProtectedFanImage(src, authorName) {
+            const preview = document.getElementById('lightbox-preview');
+            document.getElementById('lightbox-tag').textContent = 'Fanwall • Ảnh được bảo vệ';
+            document.getElementById('lightbox-title').textContent = `Ảnh chia sẻ bởi ${authorName}`;
+            document.getElementById('lightbox-desc').textContent = '© MONO Fanwall — Ảnh được bảo vệ, không cho phép tải xuống.';
+
+            // Ẩn nút tải ảnh MONO trong modal khi đang xem ảnh Fanwall
+            document.getElementById('lightbox-upload-btn').classList.add('hidden');
+
+            preview.innerHTML = `
+                <div class="relative inline-flex items-center justify-center overflow-hidden rounded-xl max-w-full" oncontextmenu="return blockProtectedMediaAction(event);" ondragstart="return false;">
+                    <img src="${src}" alt="Ảnh Fanwall" draggable="false" oncontextmenu="return blockProtectedMediaAction(event);" ondragstart="return false;" class="protected-media-img max-h-[65vh] w-auto object-contain rounded-xl">
+                    <!-- Watermark mờ tinh tế -->
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
+                        <span class="font-display font-bold text-white/20 text-2xl sm:text-3xl tracking-[0.25em] -rotate-12 drop-shadow">© MONO Fanwall</span>
+                    </div>
+                    <!-- Lớp phủ trong suốt chặn chuột phải / bấm giữ lưu ảnh trên điện thoại -->
+                    <div class="absolute inset-0 z-10 cursor-not-allowed" oncontextmenu="return blockProtectedMediaAction(event);" ondragstart="return false;" title="Ảnh được bảo vệ, không cho phép tải xuống"></div>
+                </div>
+            `;
 
             const modal = document.getElementById('lightbox-modal');
             modal.classList.remove('hidden');
@@ -1055,37 +1114,107 @@
                 song: "Chăm Hoa",
                 content: "Ca khúc Chăm Hoa mang nét giai điệu tươi sáng và gần gũi rất riêng.",
                 time: "15 phút trước",
-                isMember: true
+                isMember: true,
+                media: []
             },
             {
                 name: "Hoàng Nam (Hà Nội)",
                 song: "Waiting For You",
                 content: "Waiting For You vẫn là bản hit gắn liền với kỷ niệm album 22.",
                 time: "2 giờ trước",
-                isMember: true
+                isMember: true,
+                media: []
             },
             {
                 name: "Thảo Vy (Đà Nẵng)",
                 song: "Em Là",
                 content: "Màu sắc của Album 22 mang đến cảm giác trẻ trung và nhiều năng lượng.",
                 time: "1 ngày trước",
-                isMember: false
+                isMember: false,
+                media: []
             },
             {
                 name: "Tuấn Kiệt (Thái Bình)",
                 song: "Đi Tìm Tình Yêu",
                 content: "Chúc MONO tiếp tục có thêm nhiều dự án âm nhạc và sân khấu ấn tượng.",
                 time: "2 ngày trước",
-                isMember: true
+                isMember: true,
+                media: []
             }
         ];
+
+        // Lưu danh sách ảnh/video người dùng chọn tạm thời trước khi gửi lên Fanwall
+        let pendingFanMedia = [];
+
+        const fanMediaInput = document.getElementById('fan-media-input');
+        fanMediaInput.addEventListener('change', function(e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+
+            files.forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = ev => {
+                        pendingFanMedia.push({
+                            type: 'image',
+                            src: ev.target.result,
+                            name: file.name
+                        });
+                        renderPendingMediaPreview();
+                    };
+                    reader.readAsDataURL(file);
+                } else if (file.type.startsWith('video/')) {
+                    const videoUrl = URL.createObjectURL(file);
+                    pendingFanMedia.push({
+                        type: 'video',
+                        src: videoUrl,
+                        name: file.name
+                    });
+                    renderPendingMediaPreview();
+                }
+            });
+            this.value = '';
+        });
+
+        function removePendingMedia(index) {
+            const item = pendingFanMedia[index];
+            if (item && item.type === 'video' && item.src.startsWith('blob:')) {
+                URL.revokeObjectURL(item.src);
+            }
+            pendingFanMedia.splice(index, 1);
+            renderPendingMediaPreview();
+        }
+
+        function renderPendingMediaPreview() {
+            const previewEl = document.getElementById('fan-media-preview');
+            if (!pendingFanMedia.length) {
+                previewEl.classList.add('hidden');
+                previewEl.innerHTML = '';
+                return;
+            }
+            previewEl.classList.remove('hidden');
+            previewEl.innerHTML = pendingFanMedia.map((item, idx) => `
+                <div class="relative rounded-xl overflow-hidden bg-black/60 border border-white/15 aspect-square group">
+                    ${item.type === 'image'
+                        ? `<img src="${item.src}" alt="Xem trước ảnh" draggable="false" oncontextmenu="return blockProtectedMediaAction(event);" class="protected-media-img w-full h-full object-cover">`
+                        : `<video src="${item.src}" controlsList="nodownload" oncontextmenu="return false" class="w-full h-full object-cover"></video>`
+                    }
+                    <button type="button" onclick="removePendingMedia(${idx})" aria-label="Xoá tệp đính kèm" class="absolute top-1.5 right-1.5 z-20 w-6 h-6 rounded-full bg-black/80 hover:bg-rose-600 text-white text-[10px] flex items-center justify-center transition-colors cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/75 text-[9px] text-amber-300 font-semibold uppercase">
+                        ${item.type === 'image' ? 'Ảnh' : 'Video'}
+                    </span>
+                </div>
+            `).join('');
+        }
 
         function renderFanwall() {
             const listEl = document.getElementById('fanwall-list');
             const countEl = document.getElementById('message-count');
             countEl.textContent = `${fanMessages.length} lời nhắn`;
 
-            listEl.innerHTML = fanMessages.map(msg => `
+            listEl.innerHTML = fanMessages.map((msg, msgIdx) => `
                 <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-5 hover:border-amber-500/30 transition-colors">
                     <div class="flex items-start justify-between gap-2 mb-2">
                         <div class="flex items-center gap-2.5">
@@ -1103,6 +1232,31 @@
                         <span class="text-[11px] text-zinc-500">${msg.time}</span>
                     </div>
                     <p class="text-sm text-zinc-300 leading-relaxed pl-11">${escapeHTML(msg.content)}</p>
+                    ${msg.media && msg.media.length ? `
+                        <div class="mt-3 pl-11 grid grid-cols-1 ${msg.media.length > 1 ? 'sm:grid-cols-2' : ''} gap-3">
+                            ${msg.media.map((m, mIdx) => m.type === 'image' ? `
+                                <div class="relative rounded-xl overflow-hidden border border-white/10 bg-black/60 aspect-video group cursor-pointer"
+                                     oncontextmenu="return blockProtectedMediaAction(event);"
+                                     ondragstart="return false;"
+                                     onclick="openProtectedFanImage(fanMessages[${msgIdx}].media[${mIdx}].src, '${escapeHTML(msg.name).replace(/'/g, "\\'")}')">
+                                    <img src="${m.src}" alt="Ảnh Fanwall" draggable="false" oncontextmenu="return blockProtectedMediaAction(event);" ondragstart="return false;" class="protected-media-img w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                    <!-- Watermark mờ -->
+                                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none">
+                                        <span class="font-display font-bold text-white/25 text-xs tracking-[0.2em] -rotate-12">© MONO Fanwall</span>
+                                    </div>
+                                    <!-- Lớp phủ bảo vệ trong suốt ngăn bấm giữ / chuột phải lưu ảnh -->
+                                    <div class="absolute inset-0 z-10" oncontextmenu="return blockProtectedMediaAction(event);" ondragstart="return false;" title="Ảnh được bảo vệ, bấm để xem phóng to"></div>
+                                    <span class="absolute bottom-2 right-2 z-20 px-2 py-0.5 rounded-full bg-black/75 text-[9px] text-amber-300 border border-amber-500/30 pointer-events-none">
+                                        <i class="fa-solid fa-shield-halved mr-1"></i>Bảo vệ
+                                    </span>
+                                </div>
+                            ` : `
+                                <div class="relative rounded-xl overflow-hidden border border-white/10 bg-black">
+                                    <video src="${m.src}" controls controlsList="nodownload" oncontextmenu="return false" class="w-full max-h-64 rounded-xl bg-black"></video>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
                 </div>
             `).join('');
         }
@@ -1131,9 +1285,12 @@
                 song: songInput.value,
                 content: contentInput.value.trim(),
                 time: "Vừa xong",
-                isMember: joinInput.checked
+                isMember: joinInput.checked,
+                media: [...pendingFanMedia]
             });
 
+            pendingFanMedia = [];
+            renderPendingMediaPreview();
             renderFanwall();
             this.reset();
             showToast('Lời nhắn của bạn đã được đăng lên Fanwall.');
